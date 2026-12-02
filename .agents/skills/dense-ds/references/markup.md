@@ -30,7 +30,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
   <div class="main">
     <header class="topbar">
       <button type="button" class="btn btn-ghost btn-ic" data-action="nav" aria-label="Toggle navigation" aria-expanded="false">
-        <i data-lucide="panel-left" class="i16"></i>
+        <i data-lucide="panel-left"></i>
       </button>
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="index.html" class="cond">APP</a>
@@ -44,8 +44,8 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
         <span class="kbd">/</span>
       </div>
       <button type="button" class="btn btn-ic" data-action="theme" aria-label="Toggle color theme">
-        <i data-lucide="sun" class="i14 when-dark"></i>
-        <i data-lucide="moon" class="i14 when-light"></i>
+        <i data-lucide="sun" class="when-dark"></i>
+        <i data-lucide="moon" class="when-light"></i>
       </button>
     </header>
 
@@ -81,7 +81,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
 ## 3. Buttons & Groups
 
 - Variants: `.btn`, `.btn-pri`, `.btn-ghost`, `.btn-dng`, `.btn-dng.btn-solid`
-- Sizes: default `24px`, `.btn-sm` (`20px`), `.btn-xs` (`18px`), `.btn-ic` (square icon button)
+- Sizes: all buttons, inputs, selects, comboboxes, segmented controls, and pager buttons share `var(--ctl-h)` (`24px` desktop, `36px` mobile); `.btn-sm` and `.btn-xs` only adjust horizontal padding and font size, and `.btn.btn-ic` is a square icon button with `padding: 0`
 - Toggle state: `aria-pressed="true"` or `.btn-tog` with `aria-expanded="true"`
 - Joined group: `<div class="btn-grp"><button class="btn">A</button><button class="btn">B</button></div>`
 - Keycap: `<span class="kbd">⌘K</span>`
@@ -176,7 +176,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
     <div class="panel-t">Records</div>
     <div class="spacer"></div>
     <button type="button" class="btn btn-sm" popovertarget="cols-menu">
-      <i data-lucide="columns-3" class="i12"></i> Columns
+      <i data-lucide="columns-3"></i> Columns
     </button>
   </div>
   <div class="tbl-wrap" data-density="compact">
@@ -194,6 +194,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
   </div>
 </div>
 
+<!-- Place inside .main (after .statusbar) so .main clips the hidden transform -->
 <div class="bulk" id="bulk-bar" inert>
   <span class="bulk-n"><span data-bulk-n>0</span> selected</span>
   <button type="button" class="btn btn-sm" id="bulk-export">Export</button>
@@ -210,7 +211,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
     <h2 class="dlg-t" id="dlg-title">Inspector</h2>
     <div class="spacer"></div>
     <button type="button" class="btn btn-ghost btn-ic btn-sm" data-close aria-label="Close">
-      <i data-lucide="x" class="i14"></i>
+      <i data-lucide="x"></i>
     </button>
   </div>
   <div class="dlg-b">...</div>

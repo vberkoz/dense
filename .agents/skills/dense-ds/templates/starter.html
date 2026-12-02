@@ -45,7 +45,7 @@
   <div class="main">
     <header class="topbar">
       <button type="button" class="btn btn-ghost btn-ic" data-action="nav" aria-label="Toggle navigation rail" aria-expanded="false">
-        <i data-lucide="panel-left" class="i16"></i>
+        <i data-lucide="panel-left"></i>
       </button>
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="#" class="cond">DENSE//APP</a>
@@ -59,11 +59,11 @@
         <span class="kbd">/</span>
       </div>
       <button type="button" class="btn btn-pri btn-sm" data-open="create-dlg">
-        <i data-lucide="plus" class="i12"></i> New
+        <i data-lucide="plus"></i> New
       </button>
       <button type="button" class="btn btn-ic" data-action="theme" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
-        <i data-lucide="sun" class="i14 when-dark"></i>
-        <i data-lucide="moon" class="i14 when-light"></i>
+        <i data-lucide="sun" class="when-dark"></i>
+        <i data-lucide="moon" class="when-light"></i>
       </button>
     </header>
 
@@ -96,10 +96,10 @@
             <button type="button" value="standard" aria-pressed="false">Std</button>
           </div>
           <button type="button" class="btn btn-sm" popovertarget="cols-menu">
-            <i data-lucide="columns-3" class="i12"></i> Columns
+            <i data-lucide="columns-3"></i> Columns
           </button>
           <button type="button" class="btn btn-sm" id="export-btn">
-            <i data-lucide="download" class="i12"></i> CSV
+            <i data-lucide="download"></i> CSV
           </button>
         </div>
         <div class="tbl-wrap" data-density="compact">
@@ -124,13 +124,13 @@
       <span data-sb-scheme></span>
       <span data-sb-clock></span>
     </footer>
-  </div>
-</div>
 
-<div class="bulk" id="bulk-bar" inert>
-  <span class="bulk-n"><span data-bulk-n>0</span> selected</span>
-  <button type="button" class="btn btn-sm" id="bulk-export">Export</button>
-  <button type="button" class="btn btn-sm btn-ghost" id="bulk-clear">Clear</button>
+    <div class="bulk" id="bulk-bar" inert>
+      <span class="bulk-n"><span data-bulk-n>0</span> selected</span>
+      <button type="button" class="btn btn-sm" id="bulk-export">Export</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="bulk-clear">Clear</button>
+    </div>
+  </div>
 </div>
 
 <div id="cols-menu" class="menu" popover data-align="end"></div>
@@ -140,7 +140,7 @@
     <h2 class="dlg-t" id="dlg-title">New Record</h2>
     <div class="spacer"></div>
     <button type="button" class="btn btn-ghost btn-ic btn-sm" data-close aria-label="Close">
-      <i data-lucide="x" class="i14"></i>
+      <i data-lucide="x"></i>
     </button>
   </div>
   <form class="dlg-b" id="create-form" style="display:flex;flex-direction:column;gap:10px">

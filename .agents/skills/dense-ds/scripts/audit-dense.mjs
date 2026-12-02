@@ -52,6 +52,12 @@ function auditCSS(file, css, baseLine = 1) {
     if (CORE_SELECTORS.test(ln)) {
       push(file, lineNo, 'WARN', 'Redefines core DENSE//DS selector; use DS classes directly');
     }
+    if (/--h\s*:/.test(ln)) {
+      push(file, lineNo, 'WARN', 'Overrides control height (--h); controls must share var(--ctl-h)');
+    }
+    if (/\.(?:lucide|i12|i14|i16)\b\s*\{/.test(ln)) {
+      push(file, lineNo, 'WARN', 'Overrides icon size; icons must share var(--icon-size)');
+    }
   });
 }
 

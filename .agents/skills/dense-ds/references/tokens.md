@@ -43,13 +43,13 @@ All tokens live on `:root` in `src/ds.css` and adapt automatically via `light-da
 
 ### Chrome, Geometry & Picker Tokens
 - `--sb-thumb`, `--scrim`, `--sh` (elevation shadow)
-- `--r: 2px`, `--r-2: 4px`, `--h-bar: 36px`, `--w-public: 768px`
+- `--r: 2px`, `--r-2: 4px`, `--h-bar: 36px`, `--ctl-h: 24px` (`36px` on `<= 767.98px`), `--icon-size: 14px` (constant across all screen sizes), `--w-public: 768px`
 - `--row-py: 3px`, `--row-px: 8px`, `--row-fs: 11.5px`, `--th-h: 26px`
 - Picker aliases: `--pk-bg`, `--pk-bg-subtle`, `--pk-bg-hover`, `--pk-ln`, `--pk-fg`, `--pk-fg-muted`, `--pk-ac`, `--pk-on-ac`, `--pk-ac-bg`, `--pk-r`, `--pk-sh`, `--pk-cell: 26px`
 
 ## Typography, Icons & Utility Classes
 
-- **Icons**: `<i data-lucide="icon-name"></i>` (default 14px), `.i12` (12px), `.i14` (14px), `.i16` (16px).
+- **Icons**: `<i data-lucide="icon-name"></i>` uses uniform `var(--icon-size)` (`14px`) across all screen sizes (`.i12`/`.i14`/`.i16` are legacy aliases mapped to `var(--icon-size)`).
 - **Type**: `.mono` (tabular-nums slashed-zero), `.cond` (Barlow Condensed), `.t-label` (10.5px uppercase), `.t-meta` (10px muted), `.t-h1` (15px semibold), `.t-h2` (13px condensed uppercase), `.t-dim` (`--fg-2`), `.t-mid` (`--fg-1`).
 - **Text colors**: `.c-ok`, `.c-wn`, `.c-er`, `.c-in`, `.c-ac`, `.c-vi`.
 - **Layout & Helpers**: `.ellip` (single-line ellipsis), `.vh` (visually hidden), `.hr` (1px horizontal rule), `.vr` (16px vertical divider), `.link` (accent inline link), `.spacer` (`flex: 1 1 auto`), `.hide-sm` (`< 768px`), `.hide-md` (`< 1024px`).
