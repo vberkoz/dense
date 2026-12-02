@@ -43,7 +43,45 @@ Register the skill globally in `~/.gemini/config/skills.json` (or per-repo in `.
 ### Example Prompts
 
 - **New project**: *"Use the `dense-ds` skill to build a Kubernetes pod monitor in `index.html`. Start from `templates/starter.html`, use `.app`/`.rail`/`.topbar`, `.kpis`, `DS.Chart`, `DS.DataTable`, and `<dialog class="drawer" closedby="any">`, and verify with `audit-dense.mjs --strict`."*
-- **Migrate existing project**: *"Use the `dense-ds` skill to migrate this app to real DENSE//DS components (structural replacement, not CSS reskinning). Map each existing widget to DS primitives, strip legacy resets/CSS, refactor surface by surface, and verify with `audit-dense.mjs --strict`."*
+
+#### Two-Step Migration (Audit → Implement)
+
+1. **Step 1 — Audit & Generate Project-Specific Prompt (Read-Only)**:
+
+```text
+Use the `dense-ds` skill in READ-ONLY mode to audit this project and output a self-contained, token-efficient plain-text implementation prompt. Do not modify any files.
+
+Audit steps:
+1. Read `dense-ds` SKILL.md.
+2. Inspect this repo: stack (vanilla or React/Vue/Svelte), entry HTML, existing CSS/resets/frameworks, routes/views, and all interactive features/state that must be preserved.
+3. Map every UI surface 1:1 to real DENSE//DS primitives and `window.DS` widgets (never CSS-override reskins). Identify required scroll mode (`.app` + `.content-fit` vs scrolling page) and page width (`--w-public` vs full-width dashboard).
+
+Output ONLY a single plain-text prompt (no preamble or summary) with these exact sections:
+- Context: stack, entry files, scroll mode, width rule, and non-negotiable invariants to preserve (data flow, auth, routes, hotkeys, state).
+- Assets & Cleanup: exact files to inject `ds.css`, `ds.js`, fonts, Lucide, anti-flash `ds-scheme` script (`picker.css`/`picker.js` only if date/time inputs exist), and exact legacy CSS/resets/deps to remove.
+- Surface Map: compact list of `file/component | existing feature to preserve | target DS primitive / window.DS widget`.
+- Framework Wrappers (omit if vanilla): exact `window.DS` widgets needing mount/unmount lifecycle wrappers.
+- Execution Order: numbered surface-by-surface refactor sequence.
+- Verification: exact `audit-dense.mjs --strict <targets>` command plus critical dark/light and `<800px` checks for this app.
+```
+
+2. **Step 2 — Implement Generated Prompt** (paste Step 1 output into `<PASTE_STEP_1_OUTPUT>`):
+
+```text
+Use the `dense-ds` skill to execute the project-specific migration spec below. Zero fluff, minimal tokens.
+
+Rules:
+- Read `dense-ds` SKILL.md and only the `references/*.md` files needed for widgets listed in the spec.
+- Follow the spec directly; do not re-audit the whole repo.
+- Enforce DENSE//DS invariants: tokens only (`var(--*)`), uniform `--ctl-h` and `--icon-size`, native `<dialog>` / `[popover]`, no overrides of core DS selectors, and zero regressions to existing app behavior/state.
+- Refactor surface by surface in the listed order using surgical diffs; delete dead legacy CSS/JS immediately as each surface is replaced.
+- Run the exact `audit-dense.mjs --strict` command from the spec and fix all errors/warnings. Verify dark/light themes and `<800px` layout.
+
+Output only: files changed, audit result, and critical caveats (if any).
+
+--- SPEC ---
+<PASTE_STEP_1_OUTPUT>
+```
 
 ### Audit Compliance
 

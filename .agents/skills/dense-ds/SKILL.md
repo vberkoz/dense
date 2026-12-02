@@ -13,7 +13,7 @@ DENSE//DS is an ultra-condensed, zero-build vanilla HTML5, CSS3 (`light-dark()`,
 ## Asset Loading
 
 Every DENSE//DS HTML document must include:
-1. `<meta name="color-scheme" content="dark">` + anti-flash script reading `localStorage.getItem('ds-scheme')`.
+1. `<html lang="en" data-preset="cobalt|emerald|amber|violet|rose|cyan">`, `<meta name="color-scheme" content="dark">`, and the anti-flash script reading `localStorage.getItem('ds-scheme')` and `localStorage.getItem('ds-preset')`.
 2. Google Fonts (`Barlow Condensed`, `Inter Tight`, `JetBrains Mono`).
 3. Core stylesheet `src/ds.css` (or `https://dense.vberkoz.com/src/ds.css`), plus `src/picker.css` if using standalone `src/picker.js`.
 4. Lucide icons (`https://unpkg.com/lucide@latest`) and `src/ds.js` (or `https://dense.vberkoz.com/src/ds.js`).
@@ -34,7 +34,8 @@ Every DENSE//DS HTML document must include:
 ## Workflow A — Creating New Projects
 
 1. Start from [templates/starter.html](./templates/starter.html).
-2. Before writing HTML/JS, map each UI region to exact DS primitives:
+2. **Project Visual Preset**: Set `data-preset` on `<html>` to distinguish the project (`cobalt`, `emerald`, `amber`, `violet`, `rose`, `cyan`). Apply the preset requested by the user; if the user asks for a random preset (or does not specify one for a distinct new project), randomly select one of the 6 presets.
+3. Before writing HTML/JS, map each UI region to exact DS primitives:
    - **Shell**: `.app` + `.rail` + `.topbar` + `.content` + `.statusbar`
    - **Cards / Containers**: `.panel` (`.panel-h`, `.panel-b`, `.panel-f`) or `.kpis > .tile`
    - **Tabular data**: `.tbl-shell` + `<table class="dt">` + `new DS.DataTable(...)` + `DS.columnMenu` + `DS.bulk` + `DS.toCSV`

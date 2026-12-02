@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';var p=localStorage.getItem('ds-preset');if(p)document.documentElement.dataset.preset=p;}catch(e){}</script>
 <title>DENSE//DS — Live Traffic Telemetry</title>
 <meta name="description" content="Zero-PII serverless traffic telemetry dashboard for DENSE//DS powered by AWS Lambda, DynamoDB, API Gateway, and CloudFront.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -171,7 +172,7 @@
   <header class="site-header" id="site-header">
     <div class="header-inner" id="header-inner">
       <a href="index.html" class="brand">
-        <span class="rail-logo" aria-hidden="true">DS</span>
+        <span class="rail-logo" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
         <span class="brand-t">DENSE<span>//DS</span></span>
       </a>
       <div class="spacer"></div>

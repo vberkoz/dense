@@ -12,7 +12,8 @@
 - `.seg[data-seg] > button`: Toggles exclusive `aria-pressed` and bubbles `CustomEvent('seg', { detail: button.value })`.
 - `[popovertarget]`: Auto-positions `.menu[popover]` on open via `DS.place()`. Use `data-align="end"` on the menu to right-align.
 - `[data-hotkey="search"]`: Focused on `/` (when outside inputs) or `Ctrl/Cmd+K`; blurred on `Escape`.
-- `[data-sb-clock]`, `[data-sb-vp]`, `[data-sb-scheme]`: Live UTC clock, viewport dimensions, and active scheme readout in `.statusbar`.
+- `[data-sb-clock]`, `[data-sb-vp]`, `[data-sb-scheme]`, `[data-sb-preset]`: Live UTC clock, viewport dimensions, active scheme, and active preset readout in `.statusbar`.
+- **Auto-mounted preset switcher**: `src/ds.js` automatically inserts a `.ds-preset-btn` popover button (opening `#ds-preset-menu` with all 6 presets + Random roll) immediately before every `.btn[data-action="theme"]`. Add `data-no-preset` to `<html>` or a specific theme button to opt out.
 - **Auto-upgrades**: `<select class="inp">` (unless `[data-no-custom]`) upgrades to `DS.CustomSelect`; `<input type="date|time|datetime-local">` (unless `[data-no-custom]`) upgrades via `DS.upgradePickers()`; `[data-ds-combobox]` upgrades to `DS.Combobox`. A `MutationObserver` on `document.body` upgrades dynamically added selects and pickers.
 
 ## 2. Core Utilities & Formatting
@@ -29,6 +30,9 @@
 
 - `DS.theme.get()` → `'dark' | 'light'`
 - `DS.theme.set(scheme)`, `DS.theme.toggle()` (updates `meta[name="color-scheme"]`, persists `localStorage['ds-scheme']`, dispatches `ds:theme` event).
+- `DS.preset.list`: Array of preset descriptors (`{ id, label, tag, swatch }`).
+- `DS.preset.get()` → `'cobalt' | 'emerald' | 'amber' | 'violet' | 'rose' | 'cyan'`
+- `DS.preset.set(id, { persist = true }?)`, `DS.preset.random()`, `DS.preset.cycle()` (updates `html[data-preset]`, persists `localStorage['ds-preset']`, syncs `#ds-preset-menu`, dispatches `ds:preset` event).
 - `DS.toast(msg, kind = '', icon?)`: `kind` is `'' | 'ok' | 'wn' | 'er'`. Uses a top-layer `[popover="manual"]` host so toasts appear above `<dialog>`.
 - `DS.copy(text)`: Async clipboard write + toast feedback.
 - `DS.openDialog(idOrEl)` / `DS.closeDialog(el, returnValue = '')`: Opens `<dialog>` via `.showModal()` and upgrades any `<select>` inside it.

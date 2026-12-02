@@ -54,3 +54,16 @@ All tokens live on `:root` in `src/ds.css` and adapt automatically via `light-da
 - **Text colors**: `.c-ok`, `.c-wn`, `.c-er`, `.c-in`, `.c-ac`, `.c-vi`.
 - **Layout & Helpers**: `.ellip` (single-line ellipsis), `.vh` (visually hidden), `.hr` (1px horizontal rule), `.vr` (16px vertical divider), `.link` (accent inline link), `.spacer` (`flex: 1 1 auto`), `.hide-sm` (`< 768px`), `.hide-md` (`< 1024px`).
 - **Theme icon swap**: `.when-dark` and `.when-light` toggle visibility automatically via `:root:has(> head > meta[name="color-scheme"][content="light"])`.
+
+## Visual Presets (`data-preset`)
+
+Set `<html data-preset="<id>">` (or switch live via `DS.preset.set(id)`). Non-default presets also add a `2px` `--ac-solid` top stripe on `.topbar` and `.site-header`.
+
+| Preset | Label | Accent (`--ac-solid` L / D) | Surface Tint | Radius (`--r` / `--r-2`) |
+| --- | --- | --- | --- | --- |
+| `cobalt` | Default | `#1b5fd9` / `#2563eb` | Neutral slate | `2px` / `4px` |
+| `emerald` | Sharp | `#047857` / `#059669` | 3–8% emerald tint | `0px` / `2px` |
+| `amber` | Warm | `#b45309` / `#d97706` | 4–10% amber tint | `2px` / `4px` |
+| `violet` | Soft | `#6d28d9` / `#7c3aed` | 4–10% violet tint | `4px` / `6px` |
+| `rose` | Alert | `#be123c` / `#e11d48` | 3–8% rose tint | `0px` / `2px` |
+| `cyan` | Radar | `#0e7490` / `#0891b2` | 4–10% cyan tint | `2px` / `4px` |

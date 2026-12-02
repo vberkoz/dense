@@ -82,6 +82,7 @@ aws s3 sync . "s3://$BUCKET_NAME" \
   --region "$REGION" \
   --exclude "*" \
   --include "*.html" \
+  --include "favicon.svg" \
   --include "src/*.css" \
   --include "src/*.js" \
   --include "vberkoz/*.css" \
@@ -99,6 +100,12 @@ aws s3 cp . "s3://$BUCKET_NAME/" \
   --include "*.html" \
   --cache-control "no-cache, must-revalidate" \
   --content-type "text/html; charset=utf-8"
+
+aws s3 cp favicon.svg "s3://$BUCKET_NAME/favicon.svg" \
+  --profile "$PROFILE" \
+  --region "$REGION" \
+  --cache-control "public, max-age=604800" \
+  --content-type "image/svg+xml"
 
 aws s3 cp src "s3://$BUCKET_NAME/src/" \
   --recursive \

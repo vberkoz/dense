@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';var p=localStorage.getItem('ds-preset');if(p)document.documentElement.dataset.preset=p;}catch(e){}</script>
 <title>DENSE//DS — Ultra-Condensed Vanilla Design System</title>
 <meta name="description" content="Zero-build vanilla HTML5, CSS3, and ES6+ design system for telemetry consoles, ledgers, and ultra-dense operational interfaces.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -184,7 +185,7 @@
   <header class="site-header" id="site-header">
     <div class="header-inner" id="header-inner">
       <a href="index.html" class="brand" aria-current="page">
-        <span class="rail-logo" aria-hidden="true">DS</span>
+        <span class="rail-logo" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
         <span class="brand-t">DENSE<span>//DS</span></span>
       </a>
       <div class="spacer"></div>
@@ -592,12 +593,12 @@
           </span>
         </div>
         <pre class="code qs-code" tabindex="0"><code id="qs-snippet">&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
+&lt;html lang="en" data-preset="cobalt"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no"&gt;
   &lt;meta name="color-scheme" content="dark"&gt;
-  &lt;script&gt;try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}&lt;/script&gt;
+  &lt;script&gt;try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';var p=localStorage.getItem('ds-preset');if(p)document.documentElement.dataset.preset=p;}catch(e){}&lt;/script&gt;
   &lt;link rel="stylesheet" href="src/ds.css"&gt;
   &lt;link rel="stylesheet" href="src/picker.css"&gt;
 &lt;/head&gt;
@@ -647,12 +648,11 @@ node .agents/skills/dense-ds/scripts/audit-dense.mjs --strict &lt;target&gt;</co
 
         <div class="panel">
           <div class="panel-h">
-            <span class="panel-t">AGENT PROMPTS</span>
+            <span class="panel-t">NEW PROJECT PROMPT</span>
             <span class="badge b-ok">NEW APP</span>
-            <span class="badge b-ac">MIGRATION</span>
             <div class="spacer"></div>
             <span class="copy">
-              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-prompt-snippet" aria-label="Copy AI agent prompt examples">
+              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-new-snippet" aria-label="Copy new project AI agent prompt">
                 <svg class="lucide i12 ic-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 <svg class="lucide i12 ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>Copy</span>
@@ -660,16 +660,86 @@ node .agents/skills/dense-ds/scripts/audit-dense.mjs --strict &lt;target&gt;</co
               <span class="copy-tip" role="status"></span>
             </span>
           </div>
-          <pre class="code qs-code" tabindex="0"><code id="ai-prompt-snippet"># New project
-Use the `dense-ds` skill to build a telemetry console in `index.html`.
+          <div class="toolbar">
+            <label for="ai-preset-sel" class="t-label">Preset</label>
+            <select id="ai-preset-sel" class="inp inp-sm" aria-label="Preset for new project">
+              <option value="random" selected>Random (agent picks)</option>
+              <option value="cobalt">Cobalt · Default</option>
+              <option value="emerald">Emerald · Sharp</option>
+              <option value="amber">Amber · Warm</option>
+              <option value="violet">Violet · Soft</option>
+              <option value="rose">Rose · Alert</option>
+              <option value="cyan">Cyan · Radar</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="ai-preset-rnd" title="Pick a random preset and preview it">
+              <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+              <span>Roll</span>
+            </button>
+          </div>
+          <pre class="code qs-code" tabindex="0"><code id="ai-new-snippet">Use the `dense-ds` skill to build a telemetry console in `index.html`.
 Start from `templates/starter.html`, use `.app`/`.rail`/`.topbar`, `.kpis`,
 `DS.Chart`, `DS.DataTable`, and `&lt;dialog class="drawer" closedby="any"&gt;`.
-Verify with `audit-dense.mjs --strict`.
+Pick a random visual preset from `cobalt|emerald|amber|violet|rose|cyan` and set `&lt;html lang="en" data-preset="&lt;picked&gt;"&gt;`.
+Verify with `audit-dense.mjs --strict`.</code></pre>
+        </div>
 
-# Migrate existing project (structural replacement)
-Use the `dense-ds` skill to migrate this app to real DENSE//DS components:
-map existing UI to DS primitives, strip legacy resets/CSS, refactor
-surface by surface, and verify with `audit-dense.mjs --strict`.</code></pre>
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">STEP 1 · AUDIT PROMPT</span>
+            <span class="badge b-ac">READ-ONLY</span>
+            <div class="spacer"></div>
+            <span class="copy">
+              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-audit-snippet" aria-label="Copy step 1 audit prompt">
+                <svg class="lucide i12 ic-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="lucide i12 ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Copy</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <pre class="code qs-code" tabindex="0"><code id="ai-audit-snippet">Use the `dense-ds` skill in READ-ONLY mode to audit this project and output a self-contained, token-efficient plain-text implementation prompt. Do not modify any files.
+
+Audit steps:
+1. Read `dense-ds` SKILL.md.
+2. Inspect this repo: stack (vanilla or React/Vue/Svelte), entry HTML, existing CSS/resets/frameworks, routes/views, and all interactive features/state that must be preserved.
+3. Map every UI surface 1:1 to real DENSE//DS primitives and `window.DS` widgets (never CSS-override reskins). Identify required scroll mode (`.app` + `.content-fit` vs scrolling page) and page width (`--w-public` vs full-width dashboard).
+
+Output ONLY a single plain-text prompt (no preamble or summary) with these exact sections:
+- Context: stack, entry files, scroll mode, width rule, and non-negotiable invariants to preserve (data flow, auth, routes, hotkeys, state).
+- Assets &amp; Cleanup: exact files to inject `ds.css`, `ds.js`, fonts, Lucide, anti-flash `ds-scheme`/`ds-preset` script, `&lt;html data-preset="..."&gt;` (specific or random from `cobalt|emerald|amber|violet|rose|cyan`), (`picker.css`/`picker.js` only if date/time inputs exist), and exact legacy CSS/resets/deps to remove.
+- Surface Map: compact list of `file/component | existing feature to preserve | target DS primitive / window.DS widget`.
+- Framework Wrappers (omit if vanilla): exact `window.DS` widgets needing mount/unmount lifecycle wrappers.
+- Execution Order: numbered surface-by-surface refactor sequence.
+- Verification: exact `audit-dense.mjs --strict &lt;targets&gt;` command plus critical dark/light and `&lt;800px` checks for this app.</code></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">STEP 2 · IMPLEMENT PROMPT</span>
+            <span class="badge b-ac">MIGRATION</span>
+            <div class="spacer"></div>
+            <span class="copy">
+              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-impl-snippet" aria-label="Copy step 2 implementation prompt">
+                <svg class="lucide i12 ic-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="lucide i12 ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Copy</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <pre class="code qs-code" tabindex="0"><code id="ai-impl-snippet">Use the `dense-ds` skill to execute the project-specific migration spec below. Zero fluff, minimal tokens.
+
+Rules:
+- Read `dense-ds` SKILL.md and only the `references/*.md` files needed for widgets listed in the spec.
+- Follow the spec directly; do not re-audit the whole repo.
+- Enforce DENSE//DS invariants: tokens only (`var(--*)`), uniform `--ctl-h` and `--icon-size`, native `&lt;dialog&gt;` / `[popover]`, no overrides of core DS selectors, and zero regressions to existing app behavior/state.
+- Refactor surface by surface in the listed order using surgical diffs; delete dead legacy CSS/JS immediately as each surface is replaced.
+- Run the exact `audit-dense.mjs --strict` command from the spec and fix all errors/warnings. Verify dark/light themes and `&lt;800px` layout.
+
+Output only: files changed, audit result, and critical caveats (if any).
+
+--- SPEC ---
+&lt;PASTE_STEP_1_OUTPUT&gt;</code></pre>
         </div>
       </div>
     </section>
@@ -940,6 +1010,55 @@ surface by surface, and verify with `audit-dense.mjs --strict`.</code></pre>
           if (target) handleCopy(btn, target);
         });
       }
+
+      /* New project prompt preset selector & randomizer */
+      const aiNewSnippet = document.getElementById('ai-new-snippet');
+      const aiPresetRnd = document.getElementById('ai-preset-rnd');
+      const renderNewPrompt = (presetVal) => {
+        if (!aiNewSnippet) return;
+        const presetLine = presetVal === 'random'
+          ? 'Pick a random visual preset from `cobalt|emerald|amber|violet|rose|cyan` and set `<html lang="en" data-preset="<picked>">`.'
+          : `Set \`<html lang="en" data-preset="${presetVal}">\` as the project visual preset.`;
+        aiNewSnippet.textContent =
+          'Use the `dense-ds` skill to build a telemetry console in `index.html`.\n' +
+          'Start from `templates/starter.html`, use `.app`/`.rail`/`.topbar`, `.kpis`,\n' +
+          '`DS.Chart`, `DS.DataTable`, and `<dialog class="drawer" closedby="any">`.\n' +
+          presetLine + '\n' +
+          'Verify with `audit-dense.mjs --strict`.';
+      };
+
+      let syncingPrompt = false;
+      document.addEventListener('change', (e) => {
+        if (e.target?.id !== 'ai-preset-sel' || syncingPrompt) return;
+        const val = e.target.value || 'random';
+        renderNewPrompt(val);
+        if (val !== 'random' && window.DS?.preset) {
+          syncingPrompt = true;
+          DS.preset.set(val);
+          syncingPrompt = false;
+        }
+      });
+
+      aiPresetRnd?.addEventListener('click', () => {
+        const picked = window.DS?.preset ? DS.preset.random() : 'emerald';
+        const sel = document.getElementById('ai-preset-sel');
+        if (sel) {
+          syncingPrompt = true;
+          sel.value = picked;
+          syncingPrompt = false;
+        }
+        renderNewPrompt(picked);
+      });
+
+      document.addEventListener('ds:preset', (e) => {
+        if (syncingPrompt) return;
+        const sel = document.getElementById('ai-preset-sel');
+        if (!sel || sel.value === 'random') return;
+        syncingPrompt = true;
+        sel.value = e.detail;
+        syncingPrompt = false;
+        renderNewPrompt(e.detail);
+      });
     })();
   </script>
   <script src="src/stats.js" defer></script>
