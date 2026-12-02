@@ -15,6 +15,7 @@ Ultra-condensed, zero-build vanilla HTML5, CSS3, and ES6+ design system for tele
 | `demo-ledger.html` | Double-entry financial ledger & audit log |
 | `demo-inventory.html` | Supply chain SKU catalog & reorder matrix |
 | `demo-picker.html` | Custom popover date/time/datetime-local pickers |
+| `vberkoz/` | DENSE//DS personal portfolio &amp; blog demo (7 pages) |
 | `stats.html` | Live traffic telemetry dashboard |
 | `src/` | Core stylesheets (`ds.css`, `picker.css`) & runtime (`ds.js`, `picker.js`, `stats.js`) |
 
@@ -92,13 +93,10 @@ aws cloudformation deploy \
 rm -f .cfn-packaged.yaml
 ```
 
-Sync static site assets only (never upload `.git/`, `cloudformation.yaml`, `lambda/`, or repo docs, and never delete `_cfn-artifacts/`) and invalidate CloudFront:
+Sync static site assets (never upload `.git/`, `cloudformation.yaml`, `lambda/`, or repo docs, and never delete `_cfn-artifacts/`) and invalidate CloudFront via `./deploy.sh`:
 
 ```sh
-aws s3 sync . s3://<BUCKET_NAME> --profile basil --region us-east-1 --exclude "*" --include "*.html" --include "src/*.css" --include "src/*.js" --exclude "_cfn-artifacts/*" --delete
-aws s3 cp . s3://<BUCKET_NAME>/ --recursive --profile basil --region us-east-1 --exclude "*" --include "*.html" --cache-control "no-cache, must-revalidate" --content-type "text/html; charset=utf-8"
-aws s3 cp src s3://<BUCKET_NAME>/src/ --recursive --profile basil --region us-east-1 --exclude "*" --include "*.css" --cache-control "public, max-age=86400" --content-type "text/css; charset=utf-8"
-aws s3 cp src s3://<BUCKET_NAME>/src/ --recursive --profile basil --region us-east-1 --exclude "*" --include "*.js" --cache-control "public, max-age=86400" --content-type "text/javascript; charset=utf-8"
-
-aws cloudfront create-invalidation --distribution-id <DISTRIBUTION_ID> --paths "/*" --profile basil
+./deploy.sh
 ```
+
+`deploy.sh` syncs `*.html`, `src/*.css`, `src/*.js`, and `vberkoz/*.{css,js,jpg,svg}`, applies explicit `Cache-Control` / `Content-Type` metadata, and invalidates CloudFront.
