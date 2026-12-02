@@ -14,7 +14,7 @@
 <style>
   html, body { height: auto; min-height: 100%; max-width: 100%; overflow-y: visible; overflow-x: clip; }
 
-  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 12px; }
+  .wrap { width: 100%; max-width: 100%; margin-inline: auto; padding-inline: 12px; }
   .site-main { display: flex; flex-direction: column; gap: 12px; padding-block: 12px 24px; }
 
   /* Sticky responsive header */
@@ -25,7 +25,7 @@
   .site-header.is-measuring * { transition: none !important; }
   .header-inner {
     display: flex; align-items: center; gap: 8px;
-    block-size: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 12px;
+    block-size: 100%; width: 100%; max-width: 100%; margin-inline: auto; padding-inline: 12px;
   }
   .header-inner > * { flex-shrink: 0; white-space: nowrap; }
   .header-inner > .spacer { flex: 1 1 auto; min-width: 0; }
@@ -143,6 +143,19 @@
   @media (max-width: 1020px) {
     .kpi-panel .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767.98px) {
+    .brand-t { font-size: 17px; }
+    .menu-btn { min-height: 36px; }
+    .site-menu a { min-block-size: 40px; padding: 8px 12px; font-size: 15px; }
+    .stats-bar { padding: 10px 12px; gap: 10px; }
+    .stats-title h1 { font-size: 18px; }
+    .err-banner { font-size: 13px; padding: 10px 12px; }
+    .chart-readout { font-size: 12px; }
+    .env-row { grid-template-columns: 76px minmax(0, 1fr) 80px; font-size: 13px; gap: 8px; }
+    .env-val { font-size: 12.5px; }
+    .site-footer { padding-block: 14px; font-size: 13px; }
+    .footer-links { gap: 12px; }
   }
   @media (max-width: 720px) {
     .kpi-panel .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }

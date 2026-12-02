@@ -21,7 +21,7 @@
       color: var(--fg-0, #0d1015);
     }
     .card {
-      max-width: 520px;
+      max-width: var(--w-public, 768px);
       width: 100%;
       min-width: 0;
       margin: 0 auto;
@@ -67,6 +67,14 @@
       min-height: 48px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+    @media (max-width: 767.98px) {
+      body { padding: 16px; }
+      .card { padding: 18px; gap: 18px; }
+      .card h2 { font-size: 18px !important; }
+      label { font-size: 13px; }
+      .inp { height: 40px; padding: 6px 10px; font-size: 15px; }
+      #log { font-size: 13px; padding: 10px; }
     }
     @media (max-width: 480px) {
       body { padding: 12px; }

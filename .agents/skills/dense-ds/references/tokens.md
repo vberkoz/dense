@@ -43,7 +43,7 @@ All tokens live on `:root` in `src/ds.css` and adapt automatically via `light-da
 
 ### Chrome, Geometry & Picker Tokens
 - `--sb-thumb`, `--scrim`, `--sh` (elevation shadow)
-- `--r: 2px`, `--r-2: 4px`, `--h-bar: 36px`
+- `--r: 2px`, `--r-2: 4px`, `--h-bar: 36px`, `--w-public: 768px`
 - `--row-py: 3px`, `--row-px: 8px`, `--row-fs: 11.5px`, `--th-h: 26px`
 - Picker aliases: `--pk-bg`, `--pk-bg-subtle`, `--pk-bg-hover`, `--pk-ln`, `--pk-fg`, `--pk-fg-muted`, `--pk-ac`, `--pk-on-ac`, `--pk-ac-bg`, `--pk-r`, `--pk-sh`, `--pk-cell: 26px`
 

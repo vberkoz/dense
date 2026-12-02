@@ -24,6 +24,7 @@ Every DENSE//DS HTML document must include:
 - **Tokens only**: Use `var(--*)` tokens (`--bg-0..4`, `--ln..3`, `--fg-0..2`, `--ac`, `--ok`, `--wn`, `--er`, `--in`, `--vi`); never hardcode hex or `rgb()` colors in app CSS.
 - **Native overlays & declarative wiring**: Use `<dialog class="modal|drawer" closedby="any">`, `[popover].menu`, and declarative `data-action`, `data-open`, `data-close`, `data-copy`, `popovertarget`, `.seg[data-seg]`, and `data-hotkey="search"` attributes wired by `ds.js`.
 - **Scroll mode**: `ds.css` owns the global reset and sets `body { overflow-y: hidden }` for full-viewport `.app` shells. For scrolling document/landing pages, explicitly add `html, body { height: auto; min-height: 100%; overflow-y: visible; }`.
+- **Page width**: Public pages (landing, docs, standalone demos) cap centered containers at `max-width: var(--w-public, 768px)`; dashboards (`.app` shells, analytics/telemetry views) span `width: 100%; max-width: 100%`.
 - **Zero frameworks in vanilla repos**: Do not add Tailwind classes or build tools unless migrating an existing framework codebase.
 
 ## Workflow A — Creating New Projects

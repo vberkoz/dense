@@ -314,6 +314,22 @@ input[data-picker]::-webkit-calendar-picker-indicator {
   background: var(--pk-bg-hover);
 }
 
+@media (max-width: 767.98px) {
+  :root {
+    --pk-cell: 36px;
+  }
+  .dense-picker-trigger > input { font-size: 14px; padding-right: 34px !important; }
+  .dense-picker-btn { padding: 6px; }
+  .dense-picker-popover { font-size: 14px; padding: 12px; }
+  .dense-picker-header .dense-nav-btn { padding: 6px 10px; font-size: 14px; }
+  .dense-picker-title select, .dense-picker-title input { font-size: 14px; padding: 4px 6px; }
+  .dense-picker-weekdays { font-size: 12px; }
+  .dense-picker-day { font-size: 14px; }
+  .dense-picker-time-title { font-size: 12px; }
+  .dense-time-opt { padding: 6px 10px; font-size: 14px; }
+  .dense-picker-btn-action { padding: 6px 10px; font-size: 13px; }
+}
+
 @media (max-width: 480px) {
   .dense-picker-body {
     flex-direction: column;

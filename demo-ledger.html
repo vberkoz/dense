@@ -709,6 +709,147 @@ dialog:modal { overscroll-behavior: contain; }
   .dense-picker-time { border-left: 0; border-top: 1px solid var(--pk-ln); padding-left: 0; padding-top: 6px; }
   .dense-picker-time-cols { justify-content: center; }
 }
+
+/* ---------- 14. Mobile scale --------------------------------------- */
+@media (max-width: 767.98px) {
+  :root {
+    --h-bar: 48px;
+    --row-py: 7px;
+    --row-px: 10px;
+    --row-fs: 14px;
+    --th-h: 36px;
+    --pk-cell: 36px;
+  }
+  body { font-size: 15px; line-height: 1.45; }
+  .lucide { width: 18px; height: 18px; }
+  .i12 { width: 15px !important; height: 15px !important; }
+  .i14 { width: 18px !important; height: 18px !important; }
+  .i16 { width: 20px !important; height: 20px !important; }
+  .t-label { font-size: 12px; }
+  .t-meta { font-size: 12px; }
+  .t-h1 { font-size: 18px; line-height: 24px; }
+  .t-h2 { font-size: 15px; line-height: 20px; }
+
+  .rail { width: 268px; }
+  .rail-logo { width: 28px; height: 28px; font-size: 12px; }
+  .rail-name { font-size: 17px; }
+  .rail-h { font-size: 12px; padding: 12px 16px 6px; }
+  .nav-i { height: 42px; padding: 0 16px; font-size: 15px; gap: 14px; }
+  .nav-i > .lucide { width: 20px; height: 20px; }
+  .nav-c { font-size: 12px; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .crumbs { font-size: 14px; }
+  .toolbar { gap: 8px; padding: 8px 10px; min-height: 44px; }
+  .statusbar { height: 30px; padding: 0 10px; font-size: 12px; }
+
+  .panel-h { min-height: 42px; padding: 8px 10px; gap: 8px; }
+  .panel-t { font-size: 14px; }
+  .panel-b { padding: 12px; }
+  .panel-f { padding: 8px 12px; gap: 8px; }
+
+  .btn { --h: 36px; padding: 0 12px; font-size: 14px; gap: 6px; }
+  .btn-sm { --h: 32px; padding: 0 10px; font-size: 13px; }
+  .btn-xs { --h: 28px; padding: 0 8px; font-size: 12px; }
+  .kbd { height: 20px; min-width: 20px; padding: 0 5px; font-size: 11px; }
+
+  .inp { height: 36px; padding: 0 10px; font-size: 15px; }
+  .inp-sm { height: 32px; padding: 0 8px; font-size: 14px; }
+  .inp.mono, .inp[type="date"], .inp[type="time"], .inp[type="datetime-local"], .inp[type="number"] { font-size: 14px; }
+  select.inp { padding-right: 26px; background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%; background-size: 4px 4px; }
+  textarea.inp { padding: 8px 10px; }
+  .field { gap: 5px; }
+  .field > label, .field > .lbl { font-size: 12px; }
+  .help { font-size: 12px; }
+  .inp-ic > .lucide:first-child { left: 10px; width: 16px; height: 16px; }
+  .inp-ic > .inp { padding-left: 32px; }
+  .inp-ic.has-end > .inp { padding-right: 44px; }
+  .affix > .ax { padding: 0 10px; font-size: 13px; }
+  .step { height: 32px; }
+  .step > button { width: 30px; }
+  .step > input { width: 56px; font-size: 14px; }
+  .cell-inp { width: 88px; height: 32px; font-size: 14px; }
+  .combobox-inp { padding-right: 48px; }
+  .combobox-btn { width: 24px; height: 24px; }
+  .listbox-opt { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+  .listbox-opt .chk { width: 16px; height: 16px; }
+  .listbox-empty { font-size: 13px; padding: 12px 10px; }
+
+  .seg { height: 36px; padding: 2px; }
+  .seg > button { height: 30px; padding: 0 10px; font-size: 13px; }
+  .seg > button .lucide { width: 15px; height: 15px; }
+  .seg-sm { height: 32px; }
+  .seg-sm > button { height: 26px; padding: 0 8px; font-size: 12px; }
+  .cb { width: 18px; height: 18px; }
+  .check { font-size: 14px; gap: 8px; min-height: 32px; }
+  .sw { width: 36px; height: 20px; }
+  .sw::before { width: 16px; height: 16px; }
+  .sw:checked::before { transform: translateX(16px); }
+  input[type="range"].rng { height: 22px; }
+
+  .badge { height: 22px; padding: 0 7px; font-size: 12px; gap: 4px; }
+  .badge .lucide { width: 12px; height: 12px; }
+  .tag { height: 22px; padding: 0 7px; font-size: 12px; }
+  .dot { width: 8px; height: 8px; }
+  .status { font-size: 13px; gap: 6px; }
+  .chip { height: 30px; padding: 0 6px 0 10px; font-size: 13px; gap: 6px; }
+  .chip > button { width: 20px; height: 20px; }
+  .trend, .delta { height: 22px; padding: 0 6px; font-size: 12px; }
+  .tile { padding: 10px 12px; gap: 5px; }
+  .tile-k { font-size: 12px; }
+  .tile-v { font-size: 20px; }
+  .tile-v small { font-size: 12px; }
+  .kv { font-size: 14px; }
+  .kv > dt { font-size: 12px; padding: 6px 12px 6px 0; }
+  .kv > dd { padding: 6px 0; }
+  .meter { height: 6px; }
+  .meter-l > .mono { width: 38px; font-size: 12.5px; }
+  .pg > button { min-width: 32px; height: 32px; font-size: 13px; }
+  .code { padding: 10px 12px; font-size: 13px; line-height: 1.55; }
+  .tab { height: 40px; padding: 0 14px; font-size: 14px; }
+  .tab .nav-c, .tab .cnt { font-size: 12px; }
+  .empty { font-size: 14px; padding: 32px 16px; }
+
+  .tbl-wrap[data-density="ultra"] { --row-py: 5px; --row-fs: 13px; --th-h: 32px; }
+  .tbl-wrap[data-density="compact"] { --row-py: 7px; --row-fs: 14px; --th-h: 36px; }
+  .tbl-wrap[data-density="standard"] { --row-py: 9px; --row-fs: 15px; --th-h: 40px; }
+  .dt > tbody { gap: 10px; padding: 10px; }
+  .dt > tbody > tr > * { padding: 6px 10px; gap: 3px; }
+  .dt > tbody > tr > *::before { font-size: 11px; }
+  .dt > tbody > tr > :is([data-card="sel"], [data-card="head"], [data-card="badge"]) { min-height: 38px; padding: 6px 10px; }
+  .dt > tbody > tr > [data-card="head"] { font-size: 15px; }
+  .dt > tbody > tr > [data-card="act"] { padding: 6px 8px; }
+  .tbl-foot { min-height: 40px; padding: 8px 10px; font-size: 13px; }
+  .tbl-foot .mono { font-size: 12.5px; }
+
+  .bulk { height: 44px; padding: 0 8px 0 12px; gap: 6px; }
+  .bulk-n { font-size: 14px; }
+  .dlg-h { min-height: 46px; padding: 0 10px 0 14px; }
+  .dlg-t { font-size: 16px; }
+  .dlg-b { padding: 14px; }
+  .dlg-f { padding: 10px 14px; gap: 8px; }
+  .menu-i { height: 38px; padding: 0 10px; font-size: 14px; gap: 10px; }
+  .menu-h { font-size: 12px; padding: 8px 10px 4px; }
+  .toast { min-height: 40px; padding: 8px 10px 8px 12px; font-size: 14px; }
+
+  .chart-y { font-size: 11px; }
+  .chart-tip { font-size: 12px; padding: 6px 8px; }
+  .legend { font-size: 12px; }
+
+  .dense-picker-trigger > input { font-size: 14px; padding-right: 34px !important; }
+  .dense-picker-btn { padding: 6px; }
+  .dense-picker-popover { font-size: 14px; padding: 12px; }
+  .dense-picker-header .dense-nav-btn { padding: 6px 10px; font-size: 14px; }
+  .dense-picker-title select, .dense-picker-title input { font-size: 14px; padding: 4px 6px; }
+  .dense-picker-weekdays { font-size: 12px; }
+  .dense-picker-day { font-size: 14px; }
+  .dense-picker-time-title { font-size: 12px; }
+  .dense-time-opt { padding: 6px 10px; font-size: 14px; }
+  .dense-picker-btn-action { padding: 6px 10px; font-size: 13px; }
+
+  .journal-tbl { font-size: 13px; }
+  .journal-tbl th { font-size: 11.5px; padding: 6px 8px; }
+  .journal-tbl td { padding: 6px 8px; }
+}
 </style>
 </head>
 <body>
