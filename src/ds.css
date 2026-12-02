@@ -147,7 +147,7 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 .rail-h { font: 600 10px/1 var(--f-cond); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); padding: 10px 15px 4px; white-space: nowrap; transition: opacity .12s; }
 .nav-i {
   position: relative; display: flex; align-items: center; gap: 12px;
-  height: 30px; padding: 0 14px; color: var(--fg-1); white-space: nowrap;
+  width: 100%; height: 30px; padding: 0 14px; color: var(--fg-1); white-space: nowrap;
   font: 500 12px/1 var(--f-ui);
 }
 .nav-i > .lucide { width: 16px; height: 16px; }
@@ -182,6 +182,7 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 .toolbar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 8px; min-height: 33px; background: var(--bg-1); border-bottom: 1px solid var(--ln); min-width: 0; }
 .spacer { flex: 1 1 auto; min-width: 0; }
 .content { flex: 1 1 auto; min-height: 0; min-width: 0; max-width: 100%; overflow-y: auto; overflow-x: clip; }
+.content-fit { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .statusbar { height: 22px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 8px; max-width: 100%; min-width: 0; background: var(--bg-1); border-top: 1px solid var(--ln); font: 400 10px/1 var(--f-mono); color: var(--fg-2); white-space: nowrap; overflow: hidden; }
 .statusbar > * { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
 
@@ -302,6 +303,7 @@ textarea.inp { height: auto; padding: 4px 6px; line-height: 1.4; resize: vertica
 
 /* custom select & combobox */
 .c-select, .combobox { position: relative; display: inline-block; width: 100%; min-width: 0; }
+:is(.tbl-foot, .toolbar, .topbar) .c-select { width: auto; flex: none; }
 .c-select-btn {
   display: flex; align-items: center; justify-content: space-between; width: 100%;
   text-align: left; cursor: pointer; user-select: none;
@@ -723,6 +725,7 @@ dialog:modal { overscroll-behavior: contain; }
   .topbar { gap: 8px; padding: 0 10px; }
   .crumbs { font-size: 14px; }
   .toolbar { gap: 8px; padding: 8px 10px; min-height: 44px; }
+  .content-fit { overflow-y: auto; overflow-x: clip; }
   .statusbar { height: 30px; padding: 0 10px; font-size: 12px; }
 
   .panel-h { min-height: 42px; padding: 8px 10px; gap: 8px; }

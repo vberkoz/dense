@@ -19,7 +19,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
       </a>
     </nav>
     <div class="rail-foot">
-      <button type="button" class="nav-i" style="width:100%" data-action="theme">
+      <button type="button" class="nav-i" data-action="theme">
         <i data-lucide="sun" class="when-dark"></i>
         <i data-lucide="moon" class="when-light"></i>
         <span class="nav-t">Toggle Scheme</span>
@@ -49,8 +49,8 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
       </button>
     </header>
 
-    <main class="content">
-      <!-- KPIs, panels, .tbl-shell -->
+    <main class="content content-fit">
+      <!-- Single-viewport table/dashboard shell (keeps .tbl-wrap as sole vertical scroller on desktop); omit .content-fit for scrolling content -->
     </main>
 
     <footer class="statusbar">
