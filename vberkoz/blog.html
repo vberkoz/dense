@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
+<title>Blog | Vasyl Berkoz — VBERKOZ//DS</title>
+<meta name="description" content="Explore insightful articles and tutorials about web development, programming best practices, and emerging technologies.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/ds.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a href="index.html" class="brand">
+        <span class="rail-logo" aria-hidden="true">VB</span>
+        <span class="brand-t">VBERKOZ<span>//DS</span></span>
+      </a>
+      <div class="spacer"></div>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="btn btn-ghost btn-sm menu-btn" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../index.html">← DENSE//DS</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-ic" data-action="theme">
+        <span class="when-dark">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span class="vh">Switch to light theme</span>
+        </span>
+        <span class="when-light">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="vh">Switch to dark theme</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap site-main">
+    <section class="vb-bar" aria-labelledby="blog-heading">
+      <div class="vb-bar-head">
+        <h1 id="blog-heading" class="t-h2">Practical Writing // Notes From the Work</h1>
+        <span class="badge b-ac mono" data-vb-count>23 / 23</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="seg seg-sm" data-seg data-vb-seg role="group" aria-label="Filter articles by topic">
+        <button type="button" value="all" aria-pressed="true">All</button>
+        <button type="button" value="security" aria-pressed="false">Security</button>
+        <button type="button" value="frontend" aria-pressed="false">Frontend</button>
+        <button type="button" value="backend" aria-pressed="false">Backend &amp; AWS</button>
+      </div>
+      <div class="inp-ic has-end vb-bar-search">
+        <svg class="lucide i12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="inp inp-sm mono" data-vb-search data-hotkey="search" placeholder="Filter articles…" aria-label="Filter articles">
+        <span class="kbd">/</span>
+      </div>
+    </section>
+
+    <p class="vb-desc">Tutorials and field notes on frontend architecture, serverless systems, security, and product delivery.</p>
+
+    <section aria-label="Article stream">
+      <div class="panel vb-stream" data-vb-list>
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-11-03</span>
+            <span class="badge b-ok b-dot">LOCAL</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="posts/referrer-problem-secret-urls-can-leak-and-how-to-avoid-it.html">The Referrer Problem: How Secret URLs Can Leak (And How to Avoid It) 🧭</a></h2>
+            <p class="vb-desc">A practical guide to URL referrers, how secret links can leak via analytics and third-party requests, and how Bitburner avoids it.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs btn-pri" href="posts/referrer-problem-secret-urls-can-leak-and-how-to-avoid-it.html" aria-label="Read article: The Referrer Problem: How Secret URLs Can Leak (And How to Avoid It)">Read</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-10-27</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/hidden-risk-of-copy-pasting-passwords-into-chat-apps/" target="_blank" rel="noopener noreferrer">The Hidden Risk of Copy-Pasting Passwords Into Chat Apps ⚠️</a></h2>
+            <p class="vb-desc">Why pasting passwords into chat is riskier than it looks, how messages spread across logs and backups, and safer alternatives like one-time links.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/hidden-risk-of-copy-pasting-passwords-into-chat-apps/" target="_blank" rel="noopener noreferrer" aria-label="Read article: The Hidden Risk of Copy-Pasting Passwords Into Chat Apps">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-10-20</span>
+            <span class="badge b-mu">5 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/expiration-timers-in-bitburner-1h-vs-6h-vs-24h-which-to-choose/" target="_blank" rel="noopener noreferrer">Expiration Timers in Bitburner: 1h vs 6h vs 24h (Which to Choose) ⏳</a></h2>
+            <p class="vb-desc">A practical guide to choosing Bitburner expiration timers: 1h, 6h, or 24h, with real scenarios, tradeoffs, and security impact.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/expiration-timers-in-bitburner-1h-vs-6h-vs-24h-which-to-choose/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Expiration Timers in Bitburner: 1h vs 6h vs 24h">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-10-13</span>
+            <span class="badge b-mu">7 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/password-plus-url-key-defense-in-depth-bitburner/" target="_blank" rel="noopener noreferrer">Password + URL Key: Defense-in-Depth in Bitburner 🛡️</a></h2>
+            <p class="vb-desc">Learn why Bitburner offers both a URL key and an optional password, how they work together, and when defense-in-depth is worth the extra step.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/password-plus-url-key-defense-in-depth-bitburner/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Password + URL Key: Defense-in-Depth in Bitburner">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-10-06</span>
+            <span class="badge b-mu">7 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/client-side-aes-256-gcm-bitburner-encryption-in-your-browser/" target="_blank" rel="noopener noreferrer">Client-Side AES-256-GCM in Bitburner: Encryption in Your Browser 🔒</a></h2>
+            <p class="vb-desc">A practical guide to how Bitburner encrypts your message in the browser with AES-256-GCM, including keys, IVs, auth tags, and common pitfalls.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/client-side-aes-256-gcm-bitburner-encryption-in-your-browser/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Client-Side AES-256-GCM in Bitburner">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-09-29</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/key-in-the-url-why-bitburner-cant-read-your-message/" target="_blank" rel="noopener noreferrer">"Key in the URL": Why Bitburner Can't Read Your Message 🔐</a></h2>
+            <p class="vb-desc">A clear explanation of why Bitburner cannot read your message: client-side encryption, URL fragments, what servers receive, and the real limits of this model.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/key-in-the-url-why-bitburner-cant-read-your-message/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Key in the URL: Why Bitburner Can't Read Your Message">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-09-22</span>
+            <span class="badge b-mu">7 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/bitburner-one-time-links-works-only-once/" target="_blank" rel="noopener noreferrer">Bitburner One-Time Links: What "Works Only Once" Really Means 🔥</a></h2>
+            <p class="vb-desc">A practical, honest explanation of what "works only once" really means in one-time secret links, how Bitburner handles it, and the real-world edge cases.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/bitburner-one-time-links-works-only-once/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Bitburner One-Time Links: What Works Only Once Really Means">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-09-15</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/one-time-secrets-101-self-destructing-links/" target="_blank" rel="noopener noreferrer">One-Time Secrets 101: How Self-Destructing Links Actually Work</a></h2>
+            <p class="vb-desc">A practical, beginner-friendly explanation of one-time secrets: the tokens, storage, encryption, expiration, and the real-world pitfalls like link preview bots.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/one-time-secrets-101-self-destructing-links/" target="_blank" rel="noopener noreferrer" aria-label="Read article: One-Time Secrets 101: How Self-Destructing Links Actually Work">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-09-08</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/astro-tailwind-mobile-web-app/" target="_blank" rel="noopener noreferrer">From Prototype to Production: Mobile-Friendly Web App with Astro &amp; Tailwind</a></h2>
+            <p class="vb-desc">Learn how to build and deploy a mobile-first web application using Astro and Tailwind CSS, from initial design to production launch.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/astro-tailwind-mobile-web-app/" target="_blank" rel="noopener noreferrer" aria-label="Read article: From Prototype to Production: Mobile-Friendly Web App with Astro and Tailwind">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-09-01</span>
+            <span class="badge b-mu">4 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/modern-frontend-architecture-with-vite-react-tan-stack/" target="_blank" rel="noopener noreferrer">Modern Frontend Architecture with Vite, React &amp; TanStack</a></h2>
+            <p class="vb-desc">Learn how to build a modern, scalable frontend architecture using Vite, React, and TanStack tools (Query, Router, Form, and Table). In this guide, I'll share my go-to setup, folder structure, best practices, and code snippets for fast, maintainable web apps.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/modern-frontend-architecture-with-vite-react-tan-stack/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Modern Frontend Architecture with Vite, React and TanStack">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-08-25</span>
+            <span class="badge b-mu">4 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/serverless-made-simple-how-i-use-aws-lambda-api-gateway-dynamo-db/" target="_blank" rel="noopener noreferrer">Serverless Made Simple: How I Use AWS Lambda, API Gateway &amp; DynamoDB</a></h2>
+            <p class="vb-desc">A practical guide to building real-world serverless applications using AWS Lambda, API Gateway, and DynamoDB. Includes architecture examples, code snippets, and project insights.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/serverless-made-simple-how-i-use-aws-lambda-api-gateway-dynamo-db/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Serverless Made Simple: How I Use AWS Lambda, API Gateway and DynamoDB">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-07-07</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/tanstack-form-zod-tutorial/" target="_blank" rel="noopener noreferrer">Next-Gen Forms: Build Type-Safe, Validated Forms with TanStack Form and Zod</a></h2>
+            <p class="vb-desc">A deep dive into building robust, type-safe, and validated forms using the powerful combination of TanStack Form and Zod. Learn how to eliminate boilerplate, handle complex validation, and ensure data integrity in your web applications.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/tanstack-form-zod-tutorial/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Next-Gen Forms: Build Type-Safe, Validated Forms with TanStack Form and Zod">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-06-30</span>
+            <span class="badge b-mu">5 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/serverless-react-native-expo-aws-lambda/" target="_blank" rel="noopener noreferrer">Serverless Functions for React Native: The Power of Expo and AWS Lambda</a></h2>
+            <p class="vb-desc">Learn how to seamlessly connect your React Native mobile app with a powerful serverless backend using Expo and AWS Lambda. This post explores the benefits, practical steps, and a simple example to get you started with this modern architecture.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/serverless-react-native-expo-aws-lambda/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Serverless Functions for React Native: The Power of Expo and AWS Lambda">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend security">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-06-23</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/aws-cognito-full-stack-authentication/" target="_blank" rel="noopener noreferrer">A Full-Stack Guide to Handling Authentication with AWS Cognito</a></h2>
+            <p class="vb-desc">A comprehensive, solution-oriented guide to implementing full-stack authentication using AWS Cognito, covering both frontend and backend integration.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/aws-cognito-full-stack-authentication/" target="_blank" rel="noopener noreferrer" aria-label="Read article: A Full-Stack Guide to Handling Authentication with AWS Cognito">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-06-16</span>
+            <span class="badge b-mu">8 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/design-system-tailwind-shadcn/" target="_blank" rel="noopener noreferrer">Building a Robust Design System with Tailwind CSS and Shadcn UI</a></h2>
+            <p class="vb-desc">A comprehensive guide to building a scalable design system from scratch, leveraging the utility-first power of Tailwind CSS and the beautifully crafted components of Shadcn UI.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/design-system-tailwind-shadcn/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Building a Robust Design System with Tailwind CSS and Shadcn UI">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-06-09</span>
+            <span class="badge b-mu">5 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/demystifying-web-vitals-lighthouse-score/" target="_blank" rel="noopener noreferrer">Demystifying Web Vitals: A Practical Guide to Boosting Your Lighthouse Score</a></h2>
+            <p class="vb-desc">A practical guide to understanding and improving your Core Web Vitals to boost your Lighthouse score and provide a better user experience. Learn about LCP, FID, CLS, and how to optimize them.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/demystifying-web-vitals-lighthouse-score/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Demystifying Web Vitals: A Practical Guide to Boosting Your Lighthouse Score">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-06-02</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/ci-cd-vercel-github-actions/" target="_blank" rel="noopener noreferrer">From CI/CD to Production: Automating Deployments with Vercel and GitHub Actions</a></h2>
+            <p class="vb-desc">A comprehensive guide on automating web application deployments using the powerful combination of Vercel and GitHub Actions, demonstrating a seamless CI/CD pipeline.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/ci-cd-vercel-github-actions/" target="_blank" rel="noopener noreferrer" aria-label="Read article: From CI/CD to Production: Automating Deployments with Vercel and GitHub Actions">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-05-26</span>
+            <span class="badge b-mu">8 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/nodejs-postgres-boilerplate/" target="_blank" rel="noopener noreferrer">Node.js + Postgres: A Scalable Backend Boilerplate</a></h2>
+            <p class="vb-desc">A practical, hands-on guide to building a scalable Node.js backend using PostgreSQL, focusing on project structure, authentication, and testing.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/nodejs-postgres-boilerplate/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Node.js + Postgres: A Scalable Backend Boilerplate">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-05-19</span>
+            <span class="badge b-mu">8 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/mastering-tanstack-query/" target="_blank" rel="noopener noreferrer">Mastering State Management with TanStack Query: A Practical Guide</a></h2>
+            <p class="vb-desc">A deep dive into TanStack Query, a powerful tool for modern state management in web applications, with practical, real-world examples to help you master it.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/mastering-tanstack-query/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Mastering State Management with TanStack Query">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-05-12</span>
+            <span class="badge b-mu">5 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/optimizing-images-with-astro/" target="_blank" rel="noopener noreferrer">Optimizing Images with Astro: A Deep Dive into the Image Component</a></h2>
+            <p class="vb-desc">A deep dive into how Astro's Image component can help you automatically optimize images for web performance, from lazy loading to modern formats.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/optimizing-images-with-astro/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Optimizing Images with Astro">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-05-05</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/deploying-jamstack-aws-s3-cloudfront-route53/" target="_blank" rel="noopener noreferrer">Deploying a Jamstack Site to AWS with S3, CloudFront &amp; Route 53</a></h2>
+            <p class="vb-desc">Learn how to deploy a Jamstack site on AWS using S3 for storage, CloudFront for content delivery, and Route 53 for DNS, creating a scalable and efficient hosting solution.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/deploying-jamstack-aws-s3-cloudfront-route53/" target="_blank" rel="noopener noreferrer" aria-label="Read article: Deploying a Jamstack Site to AWS with S3, CloudFront and Route 53">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="backend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-04-28</span>
+            <span class="badge b-mu">6 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/nestjs-typeorm-api-first/" target="_blank" rel="noopener noreferrer">API First: Designing and Building a REST API with NestJS and TypeORM</a></h2>
+            <p class="vb-desc">Showcase your backend skills with a modern framework like NestJS. Learn how to design and build a REST API using NestJS and TypeORM.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/nestjs-typeorm-api-first/" target="_blank" rel="noopener noreferrer" aria-label="Read article: API First: Designing and Building a REST API with NestJS and TypeORM">Read ↗</a>
+          </div>
+        </article>
+
+        <article class="vb-row" data-vb-item data-cat="frontend">
+          <div class="vb-row-meta">
+            <span class="t-meta mono">2025-04-21</span>
+            <span class="badge b-mu">5 MIN</span>
+          </div>
+          <div class="vb-row-main">
+            <h2 class="vb-card-title"><a href="https://vberkoz.com/posts/react-feature-sliced-architecture/" target="_blank" rel="noopener noreferrer">From Monolith to Modular: Re-architecting a React App with Feature Slices</a></h2>
+            <p class="vb-desc">A practical guide to re-architecting a monolithic React application into a scalable, maintainable project using the Feature-Sliced Design methodology. Learn about folder structures, component co-location, and improved developer experience.</p>
+          </div>
+          <div class="vb-row-act">
+            <a class="btn btn-xs" href="https://vberkoz.com/posts/react-feature-sliced-architecture/" target="_blank" rel="noopener noreferrer" aria-label="Read article: From Monolith to Modular: Re-architecting a React App with Feature Slices">Read ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="panel empty" data-vb-empty hidden>No articles match the active filter.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="mono">© 2026 Vasyl Berkoz · Built with <a class="link" href="../index.html">DENSE//DS</a></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="mailto:vberkoz@gmail.com">Email</a>
+        <a href="https://github.com/vberkoz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html">DENSE//DS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../src/ds.js"></script>
+  <script src="site.js"></script>
+  <script src="../src/stats.js" defer></script>
+</body>
+</html>

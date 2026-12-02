@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
+<title>Projects | Vasyl Berkoz — VBERKOZ//DS</title>
+<meta name="description" content="Explore a selection of projects by Vasyl Berkoz, including web and mobile applications for logistics, healthcare, and e-commerce.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/ds.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a href="index.html" class="brand">
+        <span class="rail-logo" aria-hidden="true">VB</span>
+        <span class="brand-t">VBERKOZ<span>//DS</span></span>
+      </a>
+      <div class="spacer"></div>
+      <nav class="site-nav" aria-label="Primary">
+        <button type="button" class="btn btn-ghost btn-sm menu-btn" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../index.html">← DENSE//DS</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-ic" data-action="theme">
+        <span class="when-dark">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span class="vh">Switch to light theme</span>
+        </span>
+        <span class="when-light">
+          <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="vh">Switch to dark theme</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap site-main">
+    <section class="vb-bar" aria-labelledby="projects-heading">
+      <div class="vb-bar-head">
+        <h1 id="projects-heading" class="t-h2">Selected Work // Products Built to Work in the Real World</h1>
+        <span class="badge b-ac mono" data-vb-count>6 / 6</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="seg seg-sm" data-seg data-vb-seg role="group" aria-label="Filter projects by ownership">
+        <button type="button" value="all" aria-pressed="true">All</button>
+        <button type="button" value="own" aria-pressed="false">Own</button>
+        <button type="button" value="client" aria-pressed="false">Client</button>
+      </div>
+      <div class="inp-ic has-end vb-bar-search">
+        <svg class="lucide i12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="inp inp-sm mono" data-vb-search data-hotkey="search" placeholder="Filter projects…" aria-label="Filter projects">
+        <span class="kbd">/</span>
+      </div>
+    </section>
+
+    <p class="vb-desc">A selection of web and mobile products across logistics, healthcare, finance, security, and e-commerce.</p>
+
+    <section aria-label="Projects matrix">
+      <div class="grid-2" data-vb-list>
+        <article class="panel" data-vb-item data-cat="own" data-search="bitburner 2025 own project one-time secret message aes-256-gcm web crypto lambda api gateway dynamodb s3 cloudfront">
+          <div class="panel-h">
+            <span class="panel-t">2025 · Own Project</span>
+            <div class="spacer"></div>
+            <span class="badge b-ok b-dot">SECURITY</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="https://bitburner.vberkoz.com/" target="_blank" rel="noopener noreferrer">Bitburner</a></h2>
+            <p class="vb-desc">One-time secret message sharing with client-side AES-256-GCM encryption and auto-delete</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Web Crypto API</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">DynamoDB</span><span class="tag">S3</span><span class="tag">CloudFront</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/vberkoz/bitburner" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Bitburner">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="https://bitburner.vberkoz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Bitburner">Open →</a>
+          </div>
+        </article>
+
+        <article class="panel" data-vb-item data-cat="own" data-search="fintime 2025 own project financial time-tracking shadcn react typescript tanstack tailwind expressjs cloudformation">
+          <div class="panel-h">
+            <span class="panel-t">2025 · Own Project</span>
+            <div class="spacer"></div>
+            <span class="badge b-ac">FINANCE</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="https://fintime.vberkoz.com/" target="_blank" rel="noopener noreferrer">FinTime</a></h2>
+            <p class="vb-desc">Modern financial time-tracking for structured daily insights</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Shadcn</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack</span><span class="tag">Tailwind</span><span class="tag">ExpressJS</span><span class="tag">CloudFormation</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/vberkoz/fintime-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub: FinTime">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="https://fintime.vberkoz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open FinTime">Open →</a>
+          </div>
+        </article>
+
+        <article class="panel" data-vb-item data-cat="client" data-search="driversync 2025 pretty solution truck driver pre-trip inspections shadcn react typescript tanstack tailwind expressjs cloudformation expo">
+          <div class="panel-h">
+            <span class="panel-t">2025 · Pretty Solution</span>
+            <div class="spacer"></div>
+            <span class="badge b-wn">LOGISTICS</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="http://driversync-astro.s3-website-eu-west-1.amazonaws.com/" target="_blank" rel="noopener noreferrer">DriverSync</a></h2>
+            <p class="vb-desc">Web and mobile app designed to manage truck driver pre-trip inspections</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Shadcn</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack</span><span class="tag">Tailwind</span><span class="tag">ExpressJS</span><span class="tag">CloudFormation</span><span class="tag">Expo</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/PrettySolution/driversync-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub: DriverSync">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="http://driversync-astro.s3-website-eu-west-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" aria-label="Open DriverSync">Open →</a>
+          </div>
+        </article>
+
+        <article class="panel" data-vb-item data-cat="client" data-search="riskadjust website 2023 vf&soft healthcare shadcn react typescript cloudformation nextjs tailwind">
+          <div class="panel-h">
+            <span class="panel-t">2023 · VF&amp;Soft</span>
+            <div class="spacer"></div>
+            <span class="badge b-vi">HEALTHCARE</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="https://www.riskadjust.net/" target="_blank" rel="noopener noreferrer">RiskAdjust Website</a></h2>
+            <p class="vb-desc">Commercial website for RiskAdjust team and product</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Shadcn</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">CloudFormation</span><span class="tag">NextJS</span><span class="tag">Tailwind</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/vberkoz/riskadjust" target="_blank" rel="noopener noreferrer" aria-label="GitHub: RiskAdjust Website">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="https://www.riskadjust.net/" target="_blank" rel="noopener noreferrer" aria-label="Open RiskAdjust Website">Open →</a>
+          </div>
+        </article>
+
+        <article class="panel" data-vb-item data-cat="own" data-search="thinkcar 2023 own project automotive diagnostic tools carbondesign next.js react typescript tailwind cloudformation">
+          <div class="panel-h">
+            <span class="panel-t">2023 · Own Project</span>
+            <div class="spacer"></div>
+            <span class="badge b-in">E-COMMERCE</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="https://thinkcar.vberkoz.com/" target="_blank" rel="noopener noreferrer">ThinkCar</a></h2>
+            <p class="vb-desc">ThinkCar automotive diagnostic tools and solutions</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">CarbonDesign</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">CloudFormation</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/vberkoz/thinkcar" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ThinkCar">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="https://thinkcar.vberkoz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open ThinkCar">Open →</a>
+          </div>
+        </article>
+
+        <article class="panel" data-vb-item data-cat="client" data-search="distributedsalesforce 2023 vf&soft dsf on-demand sales marketing carbondesign next.js react typescript tailwind cloudformation">
+          <div class="panel-h">
+            <span class="panel-t">2023 · VF&amp;Soft</span>
+            <div class="spacer"></div>
+            <span class="badge b-mu">MARKETING</span>
+          </div>
+          <div class="panel-b vb-card-body">
+            <h2 class="vb-card-title"><a href="https://dsf.vberkoz.com/" target="_blank" rel="noopener noreferrer">DistributedSalesForce</a></h2>
+            <p class="vb-desc">Next.js website for an organization offering on-demand sales and marketing solutions</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">CarbonDesign</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">CloudFormation</span>
+            </div>
+          </div>
+          <div class="panel-f">
+            <a class="btn btn-xs" href="https://github.com/vberkoz/dsf-website" target="_blank" rel="noopener noreferrer" aria-label="GitHub: DistributedSalesForce">GitHub</a>
+            <div class="spacer"></div>
+            <a class="btn btn-xs btn-pri" href="https://dsf.vberkoz.com/" target="_blank" rel="noopener noreferrer" aria-label="Open DistributedSalesForce">Open →</a>
+          </div>
+        </article>
+      </div>
+      <div class="panel empty" data-vb-empty hidden>No projects match the active filter.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="mono">© 2026 Vasyl Berkoz · Built with <a class="link" href="../index.html">DENSE//DS</a></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="mailto:vberkoz@gmail.com">Email</a>
+        <a href="https://github.com/vberkoz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../index.html">DENSE//DS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../src/ds.js"></script>
+  <script src="site.js"></script>
+  <script src="../src/stats.js" defer></script>
+</body>
+</html>
