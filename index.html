@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
 <title>DENSE//DS — Ultra-Condensed Vanilla Design System</title>
@@ -109,6 +109,7 @@
   .sec-sub { font: 500 11px/1 var(--f-mono); color: var(--fg-2); }
 
   .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .grid-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
 
   .pillar .panel-b, .demo-card .panel-b { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; }
@@ -148,7 +149,7 @@
   .footer-links a:hover { color: var(--fg-0); text-decoration: underline; text-underline-offset: 2px; }
 
   @media (max-width: 1020px) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero, .grid-2 { grid-template-columns: minmax(0, 1fr); }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 600px) {
@@ -574,6 +575,67 @@
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <section id="ai-agents" aria-labelledby="ai-h">
+      <div class="sec-head">
+        <h2 id="ai-h" class="sec-title">AI Agents</h2>
+        <span class="sec-sub">DENSE-DS SKILL · STRUCTURAL PRIMITIVES</span>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">SKILL SETUP</span>
+            <span class="badge b-mu">skills.json</span>
+            <span class="badge b-mu hide-sm">.agents/skills/dense-ds</span>
+            <div class="spacer"></div>
+            <span class="copy">
+              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-setup-snippet" aria-label="Copy AI agent skill setup snippet">
+                <svg class="lucide i12 ic-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="lucide i12 ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Copy</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <pre class="code qs-code" tabindex="0"><code id="ai-setup-snippet">// ~/.gemini/config/skills.json (enable across all repos)
+{
+  "entries": [
+    { "path": "~/projects/dense/.agents/skills" }
+  ]
+}
+
+# Verify any new or migrated surface
+node .agents/skills/dense-ds/scripts/audit-dense.mjs --strict &lt;target&gt;</code></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">AGENT PROMPTS</span>
+            <span class="badge b-ok">NEW APP</span>
+            <span class="badge b-ac">MIGRATION</span>
+            <div class="spacer"></div>
+            <span class="copy">
+              <button type="button" class="btn btn-sm copy-btn" command="--copy" commandfor="ai-prompt-snippet" aria-label="Copy AI agent prompt examples">
+                <svg class="lucide i12 ic-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="lucide i12 ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Copy</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <pre class="code qs-code" tabindex="0"><code id="ai-prompt-snippet"># New project
+Use the `dense-ds` skill to build a telemetry console in `index.html`.
+Start from `templates/starter.html`, use `.app`/`.rail`/`.topbar`, `.kpis`,
+`DS.Chart`, `DS.DataTable`, and `&lt;dialog class="drawer" closedby="any"&gt;`.
+Verify with `audit-dense.mjs --strict`.
+
+# Migrate existing project (structural replacement)
+Use the `dense-ds` skill to migrate this app to real DENSE//DS components:
+map existing UI to DS primitives, strip legacy resets/CSS, refactor
+surface by surface, and verify with `audit-dense.mjs --strict`.</code></pre>
+        </div>
       </div>
     </section>
   </main>

@@ -486,6 +486,7 @@ th[aria-sort="descending"] .th-b .si-on { transform: rotate(180deg); }
 .dt.resizable .rz { display: block; }
 .dt.fixed { table-layout: fixed; }
 .dt.fixed > tbody > tr > * { overflow: hidden; text-overflow: ellipsis; }
+.dt.fixed > tbody > tr { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--row-fs) * 1.35 + var(--row-py) * 2 + 1px); }
 
 .dt > tbody > tr > * {
   padding: var(--row-py) var(--row-px); height: calc(var(--row-fs) * 1.35 + var(--row-py) * 2 + 1px);

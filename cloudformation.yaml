@@ -189,7 +189,7 @@ Resources:
   StatsFunction:
     Type: AWS::Lambda::Function
     Properties:
-      Runtime: python3.12
+      Runtime: nodejs22.x
       Handler: stats.handler
       Role: !GetAtt StatsLambdaRole.Arn
       Code: lambda/

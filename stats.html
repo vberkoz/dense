@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
 <title>DENSE//DS — Live Traffic Telemetry</title>
@@ -784,6 +784,12 @@
       };
 
       const loadStats = async () => {
+        if (state.busy) return;
+        state.busy = true;
+        try { await loadStatsOnce(); } finally { state.busy = false; }
+      };
+
+      const loadStatsOnce = async () => {
         const errBox = $id('stats-error');
         const errMsg = $id('stats-error-msg');
         if (errBox) errBox.hidden = true;
@@ -850,7 +856,16 @@
           clearInterval(state.timer);
           state.timer = null;
         }
-        if (state.auto) {
+        if (state.auto && !document.hidden) {
+          state.timer = setInterval(loadStats, 30000);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        clearInterval(state.timer);
+        state.timer = null;
+        if (state.auto && !document.hidden) {
+          loadStats();
           state.timer = setInterval(loadStats, 30000);
         }
       });

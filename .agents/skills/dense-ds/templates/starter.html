@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('ds-scheme')||'dark';}catch(e){}</script>
+<title>DENSE//DS — App Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/ds.css">
+<style>
+  .app-content { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .app-content > .tbl-shell { flex: 1 1 auto; min-height: 260px; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="scrim" data-action="nav-close" aria-hidden="true"></div>
+
+  <aside class="rail" aria-label="Primary Navigation">
+    <div class="rail-brand">
+      <div class="rail-logo">DS</div>
+      <div class="rail-name">DENSE<span>//APP</span></div>
+    </div>
+    <nav class="rail-scroll">
+      <div class="rail-h">Workspace</div>
+      <a href="#records" class="nav-i" aria-current="page">
+        <i data-lucide="table-2"></i><span class="nav-t">Records</span><span class="nav-c" id="nav-cnt">0</span>
+      </a>
+    </nav>
+    <div class="rail-foot">
+      <button type="button" class="nav-i" style="width:100%" data-action="theme" title="Toggle Dark / Light Scheme">
+        <i data-lucide="sun" class="when-dark"></i>
+        <i data-lucide="moon" class="when-light"></i>
+        <span class="nav-t">Toggle Scheme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-ghost btn-ic" data-action="nav" aria-label="Toggle navigation rail" aria-expanded="false">
+        <i data-lucide="panel-left" class="i16"></i>
+      </button>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="#" class="cond">DENSE//APP</a>
+        <i data-lucide="chevron-right"></i>
+        <span aria-current="page">Records</span>
+      </nav>
+      <div class="spacer"></div>
+      <div class="inp-ic has-end hide-sm" style="width:200px">
+        <i data-lucide="search"></i>
+        <input type="search" id="q" class="inp mono" placeholder="Filter records…" data-hotkey="search" aria-label="Search records">
+        <span class="kbd">/</span>
+      </div>
+      <button type="button" class="btn btn-pri btn-sm" data-open="create-dlg">
+        <i data-lucide="plus" class="i12"></i> New
+      </button>
+      <button type="button" class="btn btn-ic" data-action="theme" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+        <i data-lucide="sun" class="i14 when-dark"></i>
+        <i data-lucide="moon" class="i14 when-light"></i>
+      </button>
+    </header>
+
+    <main class="content app-content">
+      <section class="kpis" aria-label="Summary Metrics">
+        <div class="tile">
+          <div class="tile-k"><i data-lucide="server"></i> Active Nodes</div>
+          <div class="tile-v" id="kpi-nodes">4<small>/ 4</small></div>
+          <div class="tile-f"><span class="status"><span class="dot ok pulse"></span>100% ready</span></div>
+        </div>
+        <div class="tile">
+          <div class="tile-k"><i data-lucide="activity"></i> Median Latency</div>
+          <div class="tile-v">14.2<small>ms</small></div>
+          <div class="tile-f"><span class="trend up"><i data-lucide="trending-down"></i>−2.1%</span><span class="t-meta mono">SLO ≤35ms</span></div>
+        </div>
+        <div class="tile">
+          <div class="tile-k"><i data-lucide="cpu"></i> Mean Load</div>
+          <div class="tile-v">52.4<small>%</small></div>
+          <div class="tile-f"><div class="meter ok"><span style="--v:52%"></span></div></div>
+        </div>
+      </section>
+
+      <div class="tbl-shell" id="main-tbl">
+        <div class="toolbar">
+          <div class="panel-t"><i data-lucide="database"></i> Operational Records</div>
+          <div class="spacer"></div>
+          <div class="seg seg-sm hide-sm" data-seg id="den-seg" role="group" aria-label="Row density">
+            <button type="button" value="ultra" aria-pressed="false">Ultra</button>
+            <button type="button" value="compact" aria-pressed="true">Compact</button>
+            <button type="button" value="standard" aria-pressed="false">Std</button>
+          </div>
+          <button type="button" class="btn btn-sm" popovertarget="cols-menu">
+            <i data-lucide="columns-3" class="i12"></i> Columns
+          </button>
+          <button type="button" class="btn btn-sm" id="export-btn">
+            <i data-lucide="download" class="i12"></i> CSV
+          </button>
+        </div>
+        <div class="tbl-wrap" data-density="compact">
+          <table class="dt"></table>
+        </div>
+        <div class="tbl-foot">
+          <span data-tf="range"></span>
+          <div class="spacer"></div>
+          <select class="inp inp-sm" data-tf="size" aria-label="Rows per page">
+            <option value="25">25 / pg</option>
+            <option value="50" selected>50 / pg</option>
+          </select>
+          <div class="pg" data-tf="pager"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <span><span class="dot ok pulse"></span> SYSTEM READY</span>
+      <span class="spacer"></span>
+      <span class="hide-sm" data-sb-vp></span>
+      <span data-sb-scheme></span>
+      <span data-sb-clock></span>
+    </footer>
+  </div>
+</div>
+
+<div class="bulk" id="bulk-bar" inert>
+  <span class="bulk-n"><span data-bulk-n>0</span> selected</span>
+  <button type="button" class="btn btn-sm" id="bulk-export">Export</button>
+  <button type="button" class="btn btn-sm btn-ghost" id="bulk-clear">Clear</button>
+</div>
+
+<div id="cols-menu" class="menu" popover data-align="end"></div>
+
+<dialog id="create-dlg" class="drawer" closedby="any" aria-labelledby="dlg-title">
+  <div class="dlg-h">
+    <h2 class="dlg-t" id="dlg-title">New Record</h2>
+    <div class="spacer"></div>
+    <button type="button" class="btn btn-ghost btn-ic btn-sm" data-close aria-label="Close">
+      <i data-lucide="x" class="i14"></i>
+    </button>
+  </div>
+  <form class="dlg-b" id="create-form" style="display:flex;flex-direction:column;gap:10px">
+    <div class="field">
+      <label for="f-name">Node ID</label>
+      <input id="f-name" name="name" class="inp mono" placeholder="edge-us-05" required>
+    </div>
+    <div class="field">
+      <label for="f-region">Region</label>
+      <select id="f-region" name="region" class="inp">
+        <option value="us-east-1">us-east-1</option>
+        <option value="eu-west-1">eu-west-1</option>
+        <option value="ap-south-1">ap-south-1</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-status">Status</label>
+      <select id="f-status" name="status" class="inp">
+        <option value="Healthy">Healthy</option>
+        <option value="Degraded">Degraded</option>
+      </select>
+    </div>
+  </form>
+  <div class="dlg-f">
+    <button type="button" class="btn" data-close>Cancel</button>
+    <button type="submit" form="create-form" class="btn btn-pri">Create</button>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="src/ds.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { $, fmt, toast, DataTable, columnMenu, bulk, toCSV, download, closeDialog } = window.DS;
+
+  const rows = [
+    { id: 'edge-us-01', region: 'us-east-1', status: 'Healthy', cpu: 41, p99: 12.4, ts: Date.now() - 12000 },
+    { id: 'edge-us-02', region: 'us-east-1', status: 'Healthy', cpu: 58, p99: 15.1, ts: Date.now() - 48000 },
+    { id: 'edge-eu-01', region: 'eu-west-1', status: 'Degraded', cpu: 84, p99: 38.7, ts: Date.now() - 95000 },
+    { id: 'edge-ap-01', region: 'ap-south-1', status: 'Healthy', cpu: 27, p99: 10.8, ts: Date.now() - 180000 },
+  ];
+
+  const badge = (s) => s === 'Healthy'
+    ? '<span class="badge b-ok b-dot">Healthy</span>'
+    : '<span class="badge b-wn b-dot">Degraded</span>';
+
+  const cols = [
+    { key: 'id', label: 'Node', head: true, mono: true, filter: 'text' },
+    { key: 'region', label: 'Region', mono: true, filter: 'select' },
+    { key: 'status', label: 'Status', card: 'badge', filter: 'select', render: (r) => badge(r.status) },
+    { key: 'cpu', label: 'CPU %', align: 'r', type: 'num', mono: true, filter: 'min', render: (r) => `${r.cpu}%` },
+    { key: 'p99', label: 'P99 ms', align: 'r', type: 'num', mono: true, render: (r) => fmt.n(r.p99, 1) },
+    { key: 'ts', label: 'Seen', align: 'r', type: 'date', mono: true, render: (r) => fmt.ago(r.ts) },
+  ];
+
+  const tbl = new DataTable('#main-tbl', {
+    key: 'id',
+    data: rows,
+    select: true,
+    filterRow: true,
+    sort: { key: 'cpu', dir: 'descending' },
+    cols,
+    onSelect: (sel) => bulk($('#bulk-bar'), sel.length),
+  });
+
+  $('#nav-cnt').textContent = rows.length;
+  columnMenu($('#cols-menu'), tbl);
+
+  $('#q').addEventListener('input', (e) => tbl.search(e.target.value));
+  $('#den-seg').addEventListener('seg', (e) => tbl.density(e.detail));
+  $('#export-btn').addEventListener('click', () => download('records.csv', toCSV(tbl.rows, cols), 'text/csv'));
+  $('#bulk-export').addEventListener('click', () => download('selected.csv', toCSV(tbl.selected(), cols), 'text/csv'));
+  $('#bulk-clear').addEventListener('click', () => tbl.clearSel());
+
+  $('#create-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    rows.unshift({
+      id: String(fd.get('name')).trim(),
+      region: String(fd.get('region')),
+      status: String(fd.get('status')),
+      cpu: 18,
+      p99: 11.2,
+      ts: Date.now(),
+    });
+    tbl.setData(rows);
+    $('#nav-cnt').textContent = rows.length;
+    closeDialog($('#create-dlg'));
+    e.target.reset();
+    toast('Record created', 'ok');
+  });
+});
+</script>
+</body>
+</html>

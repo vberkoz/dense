@@ -5,13 +5,6 @@
    ===================================================================== */
 (() => {
   'use strict';
-  if (!window.__dsZoomLock) {
-    window.__dsZoomLock = true;
-    const noZoom = (e) => e.preventDefault();
-    document.addEventListener('gesturestart', noZoom, { passive: false });
-    document.addEventListener('gesturechange', noZoom, { passive: false });
-    document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
-  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
