@@ -84,6 +84,10 @@ aws s3 sync . "s3://$BUCKET_NAME" \
   --include "*.html" \
   --include "src/*.css" \
   --include "src/*.js" \
+  --include "vberkoz/*.css" \
+  --include "vberkoz/*.js" \
+  --include "vberkoz/*.jpg" \
+  --include "vberkoz/*.svg" \
   --exclude "_cfn-artifacts/*" \
   --delete
 
@@ -113,6 +117,42 @@ aws s3 cp src "s3://$BUCKET_NAME/src/" \
   --include "*.js" \
   --cache-control "public, max-age=86400" \
   --content-type "text/javascript; charset=utf-8"
+
+aws s3 cp vberkoz "s3://$BUCKET_NAME/vberkoz/" \
+  --recursive \
+  --profile "$PROFILE" \
+  --region "$REGION" \
+  --exclude "*" \
+  --include "*.css" \
+  --cache-control "public, max-age=86400" \
+  --content-type "text/css; charset=utf-8"
+
+aws s3 cp vberkoz "s3://$BUCKET_NAME/vberkoz/" \
+  --recursive \
+  --profile "$PROFILE" \
+  --region "$REGION" \
+  --exclude "*" \
+  --include "*.js" \
+  --cache-control "public, max-age=86400" \
+  --content-type "text/javascript; charset=utf-8"
+
+aws s3 cp vberkoz "s3://$BUCKET_NAME/vberkoz/" \
+  --recursive \
+  --profile "$PROFILE" \
+  --region "$REGION" \
+  --exclude "*" \
+  --include "*.jpg" \
+  --cache-control "public, max-age=604800" \
+  --content-type "image/jpeg"
+
+aws s3 cp vberkoz "s3://$BUCKET_NAME/vberkoz/" \
+  --recursive \
+  --profile "$PROFILE" \
+  --region "$REGION" \
+  --exclude "*" \
+  --include "*.svg" \
+  --cache-control "public, max-age=604800" \
+  --content-type "image/svg+xml"
 
 aws cloudfront create-invalidation \
   --distribution-id "$DISTRIBUTION_ID" \
