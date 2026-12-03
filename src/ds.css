@@ -226,12 +226,17 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 .nav-i[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--ac); }
 .nav-t { transition: opacity .12s; overflow: hidden; text-overflow: ellipsis; }
 .nav-c { margin-left: auto; font: 500 10px/1 var(--f-mono); color: var(--fg-2); transition: opacity .12s; }
+.nav-sub { position: relative; display: flex; flex-direction: column; }
+.nav-sub::before { content: ""; position: absolute; left: 21px; top: 4px; bottom: 4px; width: 1px; background: var(--ln); }
+.nav-sub .nav-i { height: 26px; padding-left: 34px; font-size: 11.5px; color: var(--fg-2); gap: 8px; }
+.nav-sub .nav-i:hover, .nav-sub .nav-i[aria-current="page"] { color: var(--fg-0); }
 .rail-foot { flex: none; border-top: 1px solid var(--ln); padding: 4px 0; }
 .scrim { display: none; opacity: 0; position: fixed; inset: 0; background: var(--scrim); z-index: 55; transition: opacity var(--t-out) var(--ease-in), display var(--t-out) var(--ease-in); transition-behavior: allow-discrete; }
 
 @media (min-width: 768px) {
   .app:not([data-nav="open"]) :is(.rail-h, .nav-t, .nav-c, .rail-name) { opacity: 0; visibility: hidden; pointer-events: none; }
   .app:not([data-nav="open"]) .rail-h { height: 9px; padding: 0; overflow: hidden; }
+  .app:not([data-nav="open"]) .nav-sub { display: none; }
 }
 @media (max-width: 767.98px) {
   .app, .app[data-nav="open"] { grid-template-columns: minmax(0, 1fr); }
@@ -244,7 +249,7 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 @media (max-width: 1023.98px) { .hide-md { display: none !important; } }
 
 .main { position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%; min-height: 0; height: 100%; overflow: clip; }
-.topbar { height: var(--h-bar); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; background: var(--bg-1); border-bottom: 1px solid var(--ln); min-width: 0; }
+.topbar { height: var(--h-bar); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--bg-1); border-bottom: 1px solid var(--ln); min-width: 0; }
 .crumbs { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; font: 500 12px/1 var(--f-ui); color: var(--fg-2); white-space: nowrap; overflow: hidden; }
 .crumbs > a:hover { color: var(--fg-0); }
 .crumbs > .lucide { color: var(--ln-3); }
@@ -402,6 +407,9 @@ textarea.inp { height: auto; padding: 4px 6px; line-height: 1.4; resize: vertica
 .combobox-btn { display: grid; place-items: center; width: 18px; height: 18px; color: var(--fg-2); border-radius: var(--r); }
 .combobox-btn > svg { width: var(--icon-size); height: var(--icon-size); flex: none; }
 .combobox-btn:hover { color: var(--fg-0); background: var(--bg-3); }
+.combobox-btn:focus-visible { outline: 1px solid var(--ac); outline-offset: -1px; }
+.combobox-btn:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.combobox:has(.combobox-inp:disabled) .combobox-acts { opacity: .45; pointer-events: none; }
 
 .listbox {
   position: fixed; inset: auto; margin: 0; padding: 2px;
@@ -569,7 +577,7 @@ th[aria-sort="descending"] .th-b .si-on { transform: rotate(180deg); }
 .rz::after { content: ""; position: absolute; left: 3px; top: 22%; bottom: 22%; width: 1px; background: var(--ln-3); }
 .rz:hover::after, .rz.on::after { background: var(--ac); top: 0; bottom: 0; }
 .dt.resizable .rz { display: block; }
-.dt.fixed { table-layout: fixed; }
+.dt.fixed { position: static; table-layout: fixed; }
 .dt.fixed > tbody > tr > * { overflow: hidden; text-overflow: ellipsis; }
 .dt.fixed > tbody > tr { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--row-fs) * 1.35 + var(--row-py) * 2 + 1px); }
 .dt.clip { table-layout: fixed; width: 100%; }
@@ -883,6 +891,9 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   pointer-events: none;
   user-select: none;
 }
+:is(.is-loading, [data-loading], [aria-busy="true"]) [data-no-loading] {
+  pointer-events: auto;
+}
 
 :is(
   :is(.is-loading, [data-loading], [aria-busy="true"]):not([data-no-loading]):not([data-state]),
@@ -1109,6 +1120,7 @@ progress.prog:dir(rtl) {
   .rail-name { font-size: 17px; }
   .rail-h { font-size: 12px; padding: 12px 16px 6px; }
   .nav-i { height: 42px; padding: 0 16px; font-size: 15px; gap: 14px; }
+  .nav-sub .nav-i { height: 36px; padding-left: 36px; font-size: 14px; }
   .nav-c { font-size: 12px; }
   .topbar { gap: 8px; padding: 0 10px; }
   .crumbs { font-size: 14px; }

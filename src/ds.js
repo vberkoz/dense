@@ -322,6 +322,8 @@
   /* ---------- line chart (fluid SVG + HTML axis labels) ---------- */
   class Chart {
     constructor(el, o) {
+      el = typeof el === 'string' ? $(el) : el;
+      if (!el) return;
       this.el = el; this.o = Object.assign({ ticks: 4, fmt: (v) => fmt.n(v), area: true }, o);
       el.classList.add('chart');
       el.innerHTML = '<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="chart-yl"></div><div class="chart-tip" hidden></div>';
@@ -639,8 +641,10 @@
     freezeWidths() {
       const ths = [...this.thead.rows[0].cells];
       const ws = ths.map((th) => th.getBoundingClientRect().width);
+      const total = ws.reduce((a, b) => a + b, 0);
+      if (!total) return;
       ths.forEach((th, i) => { if (ws[i]) { th.style.width = ws[i] + 'px'; th.style.minWidth = '0'; } });
-      this.table.style.width = ws.reduce((a, b) => a + b, 0) + 'px';
+      this.table.style.width = total + 'px';
       this.table.classList.add('fixed');
     }
     resetWidths(refreeze) {
@@ -971,25 +975,32 @@
     constructor(el, opts = {}) {
       this.el = typeof el === 'string' ? $(el) : el;
       if (!this.el) return;
+      if (this.el._dsCombobox) this.el._dsCombobox.destroy({ keepNode: true });
       this.opts = opts;
       this.seq = ++_ctlSeq;
       this.id = this.el.id || ('ds-cb-' + this.seq);
       this.popId = this.id + '-pop';
       this.name = opts.name || this.el.dataset.name || this.el.getAttribute('name') || '';
       this.size = opts.size || this.el.dataset.size || (this.el.classList.contains('inp-sm') ? 'sm' : 'std');
-      this.items = opts.options || [];
+      this.items = (opts.options || []).map((it) => (typeof it === 'string' ? { value: it, label: it } : it));
       this.val = opts.value ?? '';
+      this.strict = opts.strict !== undefined ? Boolean(opts.strict) : this.el.dataset.strict !== 'false';
+      this.filterFn = typeof opts.filter === 'function' ? opts.filter : null;
+      this.disabled = opts.disabled !== undefined ? Boolean(opts.disabled) : (this.el.hasAttribute('disabled') || this.el.dataset.disabled === 'true');
+      this.readonly = opts.readonly !== undefined ? Boolean(opts.readonly) : (this.el.hasAttribute('readonly') || this.el.dataset.readonly === 'true');
       this.query = '';
       this.filtered = [...this.items];
       this.highlighted = -1;
+      const selected = this.items.find((i) => String(i.value) === String(this.val));
+      this._committedLabel = selected ? selected.label : (this.strict ? '' : String(this.val));
       this.render();
       this.bind();
     }
 
     render() {
-      const selected = this.items.find((i) => String(i.value) === String(this.val));
       const placeholder = this.opts.placeholder || this.el.getAttribute('placeholder') || 'Type to filter…';
       const isSm = this.size === 'sm';
+      const locked = this.disabled || this.readonly;
 
       this.container = document.createElement('div');
       this.container.className = 'combobox' + (isSm ? ' combobox-sm' : '');
@@ -999,14 +1010,14 @@
         ${this.name ? `<input type="hidden" name="${esc(this.name)}" value="${esc(this.val)}">` : ''}
         <div class="combobox-wrap">
           <input type="text" class="inp ${isSm ? 'inp-sm' : ''} combobox-inp" role="combobox"
-            aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"
+            autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"
             aria-controls="${this.popId}" placeholder="${esc(placeholder)}"
-            value="${esc(selected ? selected.label : '')}">
+            value="${esc(this._committedLabel)}"${this.disabled ? ' disabled' : ''}${this.readonly ? ' readonly' : ''}>
           <div class="combobox-acts">
-            <button type="button" class="combobox-btn cb-clear" aria-label="Clear input" style="display:none">
+            <button type="button" class="combobox-btn cb-clear" aria-label="Clear input" style="display:${this._committedLabel && !locked ? 'grid' : 'none'}"${locked ? ' disabled' : ''}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <button type="button" class="combobox-btn cb-toggle" aria-label="Toggle list" tabindex="-1">
+            <button type="button" class="combobox-btn cb-toggle" aria-label="Toggle list" tabindex="-1"${locked ? ' disabled' : ''}>
               <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>
             </button>
           </div>
@@ -1021,6 +1032,8 @@
       this.hiddenInp = $('input[type="hidden"]', this.container);
       this.btnClear = $('.cb-clear', this.container);
       this.btnToggle = $('.cb-toggle', this.container);
+      this.container._dsCombobox = this;
+      this.inp._dsCombobox = this;
       invokers.set(this.popId, this.inp);
 
       this.renderList();
@@ -1029,7 +1042,9 @@
     renderList() {
       const q = this.query.trim().toLowerCase();
       this.filtered = q
-        ? this.items.filter((it) => it.label.toLowerCase().includes(q) || (it.description && it.description.toLowerCase().includes(q)))
+        ? (this.filterFn
+          ? this.items.filter((it) => this.filterFn(it, q))
+          : this.items.filter((it) => it.label.toLowerCase().includes(q) || String(it.value).toLowerCase().includes(q) || (it.description && it.description.toLowerCase().includes(q))))
         : [...this.items];
       if (!this.filtered.length) {
         this.pop.innerHTML = `<div class="listbox-empty" role="status">No results found</div>`;
@@ -1050,33 +1065,48 @@
       this.optsElements = $$('.listbox-opt', this.pop);
     }
 
+    firstEnabledIndex() {
+      return this.filtered.findIndex((it) => !it.disabled);
+    }
+
+    lastEnabledIndex() {
+      for (let i = this.filtered.length - 1; i >= 0; i--) {
+        if (!this.filtered[i].disabled) return i;
+      }
+      return -1;
+    }
+
     bind() {
       this.inp.addEventListener('input', () => {
+        if (this.disabled || this.readonly) return;
         this.query = this.inp.value;
         this.btnClear.style.display = this.query ? 'grid' : 'none';
+        if (!this.strict) {
+          this.val = this.inp.value;
+          this._committedLabel = this.inp.value;
+          if (this.hiddenInp) this.hiddenInp.value = this.val;
+          this.container.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: { value: this.val, item: null } }));
+        }
         this.renderList();
         if (!this.isOpen()) this.open();
-        this.setHighlight(0);
+        this.setHighlight(this.firstEnabledIndex());
       });
 
       this.inp.addEventListener('focus', () => {
-        if (!this.isOpen()) this.open();
+        if (!this.disabled && !this.readonly && !this.isOpen()) this.open();
       });
 
       this.btnClear.addEventListener('mousedown', (e) => e.preventDefault());
       this.btnToggle.addEventListener('mousedown', (e) => e.preventDefault());
+      this.pop.addEventListener('mousedown', (e) => e.preventDefault());
 
       this.btnClear.onclick = () => {
-        this.inp.value = '';
-        this.query = '';
-        this.btnClear.style.display = 'none';
-        this.val = '';
-        if (this.hiddenInp) this.hiddenInp.value = '';
-        this.renderList();
-        this.inp.focus();
+        if (this.disabled || this.readonly) return;
+        this.clear(true);
       };
 
       this.btnToggle.onclick = () => {
+        if (this.disabled || this.readonly) return;
         if (this.isOpen()) this.close();
         else { this.open(); this.inp.focus(); }
       };
@@ -1089,10 +1119,10 @@
           this.pop.style.minWidth = Math.max(160, this.inp.offsetWidth) + 'px';
           place(this.pop, this.inp);
           requestAnimationFrame(() => place(this.pop, this.inp));
-          if (this.highlighted < 0 && this.filtered.length) this.setHighlight(0);
+          if (this.highlighted < 0 && this.filtered.length) this.setHighlight(this.firstEnabledIndex());
 
-          this._onDocClick = (e) => {
-            if (!this.container.contains(e.target) && !this.pop.contains(e.target)) {
+          this._onDocClick = (ev) => {
+            if (!this.container.contains(ev.target) && !this.pop.contains(ev.target)) {
               this.close();
             }
           };
@@ -1122,6 +1152,12 @@
           }
           this.inp.removeAttribute('aria-activedescendant');
           this.clearHighlight();
+          if (this.strict && this.inp.value !== this._committedLabel) {
+            this.inp.value = this._committedLabel;
+            this.btnClear.style.display = this._committedLabel && !this.disabled && !this.readonly ? 'grid' : 'none';
+            this.query = '';
+            this.renderList();
+          }
         }
       });
 
@@ -1136,24 +1172,65 @@
       this.inp.addEventListener('keydown', (e) => this.onKey(e));
     }
 
+    clear(focusInput = true) {
+      this.inp.value = '';
+      this.query = '';
+      this.val = '';
+      this._committedLabel = '';
+      this.btnClear.style.display = 'none';
+      if (this.hiddenInp) this.hiddenInp.value = '';
+      this.renderList();
+      this.container.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: { value: '', item: null } }));
+      this.container.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: '', item: null } }));
+      if (this.opts.onChange) this.opts.onChange('', null);
+      if (focusInput) this.inp.focus();
+    }
+
     onKey(e) {
       const isOpen = this.isOpen();
+      if (this.disabled || this.readonly) {
+        if (e.key === 'Tab' && isOpen) this.close();
+        return;
+      }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (!isOpen) { this.open(); return; }
+        if (!isOpen) { this.open(); this.setHighlight(this.firstEnabledIndex()); return; }
         this.moveHighlight(1);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        if (!isOpen) { this.open(); return; }
+        if (!isOpen) { this.open(); this.setHighlight(this.lastEnabledIndex()); return; }
         this.moveHighlight(-1);
+      } else if (e.key === 'Home' && isOpen) {
+        e.preventDefault();
+        this.setHighlight(this.firstEnabledIndex());
+      } else if (e.key === 'End' && isOpen) {
+        e.preventDefault();
+        this.setHighlight(this.lastEnabledIndex());
       } else if (e.key === 'Enter') {
-        if (isOpen && this.highlighted >= 0) {
+        if (isOpen) {
           e.preventDefault();
-          this.selectIndex(this.highlighted);
+          if (this.highlighted >= 0) this.selectIndex(this.highlighted);
+          else if (!this.strict) {
+            this.val = this.inp.value;
+            this._committedLabel = this.inp.value;
+            if (this.hiddenInp) this.hiddenInp.value = this.val;
+            this.container.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: this.val, item: null } }));
+            if (this.opts.onChange) this.opts.onChange(this.val, null);
+          }
           this.close();
         }
       } else if (e.key === 'Escape') {
-        if (isOpen) { e.preventDefault(); this.close(); }
+        if (isOpen) {
+          e.preventDefault();
+          if (this.strict) this.inp.value = this._committedLabel;
+          this.query = '';
+          this.btnClear.style.display = this.inp.value ? 'grid' : 'none';
+          this.renderList();
+          this.close();
+        } else if (this.inp.value) {
+          e.preventDefault();
+          this.clear(true);
+        }
       } else if (e.key === 'Tab') {
         if (isOpen) this.close();
       }
@@ -1162,6 +1239,10 @@
     moveHighlight(delta) {
       const total = this.filtered.length;
       if (!total) return;
+      if (this.highlighted < 0) {
+        this.setHighlight(delta > 0 ? this.firstEnabledIndex() : this.lastEnabledIndex());
+        return;
+      }
       let next = this.highlighted;
       for (let i = 0; i < total; i++) {
         next = (next + delta + total) % total;
@@ -1174,7 +1255,7 @@
 
     setHighlight(idx) {
       this.clearHighlight();
-      if (idx < 0 || idx >= this.filtered.length) return;
+      if (idx < 0 || idx >= this.filtered.length || this.filtered[idx].disabled) return;
       this.highlighted = idx;
       const opt = this.optsElements[idx];
       if (opt) {
@@ -1186,6 +1267,7 @@
 
     clearHighlight() {
       this.highlighted = -1;
+      this.inp.removeAttribute('aria-activedescendant');
       this.optsElements.forEach((o) => o.classList.remove('is-act'));
     }
 
@@ -1193,18 +1275,79 @@
       const it = this.filtered[idx];
       if (!it || it.disabled) return;
       this.val = it.value;
+      this._committedLabel = it.label;
       this.inp.value = it.label;
       this.query = '';
-      this.btnClear.style.display = 'grid';
+      this.btnClear.style.display = this.disabled || this.readonly ? 'none' : 'grid';
       if (this.hiddenInp) this.hiddenInp.value = it.value;
+      this.renderList();
+      this.container.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: { value: it.value, item: it } }));
       this.container.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: it.value, item: it } }));
       if (this.opts.onChange) this.opts.onChange(it.value, it);
     }
 
-    open() { try { if (!this.isOpen()) this.pop.showPopover(); } catch (e) { /* noop */ } }
+    getValue() {
+      return this.val;
+    }
+
+    setValue(val, { silent = false } = {}) {
+      const str = val == null ? '' : String(val);
+      const it = this.items.find((i) => String(i.value) === str);
+      if (this.strict && !it && str !== '') return;
+      this.val = it ? it.value : str;
+      this._committedLabel = it ? it.label : (this.strict ? '' : str);
+      this.inp.value = this._committedLabel;
+      this.query = '';
+      this.btnClear.style.display = this._committedLabel && !this.disabled && !this.readonly ? 'grid' : 'none';
+      if (this.hiddenInp) this.hiddenInp.value = this.val;
+      this.renderList();
+      if (!silent) {
+        this.container.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: this.val, item: it || null } }));
+        if (this.opts.onChange) this.opts.onChange(this.val, it || null);
+      }
+    }
+
+    setOptions(list) {
+      this.items = (list || []).map((it) => (typeof it === 'string' ? { value: it, label: it } : it));
+      const it = this.items.find((i) => String(i.value) === String(this.val));
+      if (it) {
+        this._committedLabel = it.label;
+        this.inp.value = it.label;
+      } else if (this.strict) {
+        this._committedLabel = '';
+      }
+      this.renderList();
+    }
+
+    destroy({ keepNode = false } = {}) {
+      this.close();
+      if (this._onDocClick) {
+        document.removeEventListener('pointerdown', this._onDocClick);
+        this._onDocClick = null;
+      }
+      if (this._onScroll) {
+        window.removeEventListener('scroll', this._onScroll, { capture: true });
+        window.removeEventListener('resize', this._onScroll);
+        this._onScroll = null;
+      }
+      invokers.delete(this.popId);
+      if (this.container) delete this.container._dsCombobox;
+      if (this.inp) delete this.inp._dsCombobox;
+      if (!keepNode && this.container && this.container.parentNode) {
+        this.container.remove();
+      }
+    }
+
+    open() { try { if (!this.disabled && !this.readonly && !this.isOpen()) this.pop.showPopover(); } catch (e) { /* noop */ } }
     close() { try { if (this.isOpen()) this.pop.hidePopover(); } catch (e) { /* noop */ } }
     isOpen() { try { return this.pop.matches(':popover-open'); } catch (e) { return false; } }
   }
+
+  const upgradeComboboxes = (root = document) => {
+    $$('[data-ds-combobox]', root).forEach((el) => {
+      if (!el._dsCombobox && !el.classList.contains('combobox')) new Combobox(el);
+    });
+  };
 
   const upgradeSelects = (root = document) => {
     $$('select', root).forEach((el) => {
@@ -1642,7 +1785,7 @@
     }, true);
     upgradeSelects();
     upgradePickers();
-    $$('[data-ds-combobox]').forEach((el) => new Combobox(el));
+    upgradeComboboxes();
     if (typeof MutationObserver !== 'undefined' && document.body) {
       new MutationObserver((mutations) => {
         for (const m of mutations) {
@@ -1653,6 +1796,7 @@
               } else if (node.querySelectorAll) {
                 upgradeSelects(node);
                 upgradePickers(node);
+                upgradeComboboxes(node);
               }
             }
           }
@@ -1663,5 +1807,5 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.DS = { $, $$, esc, clamp, debounce, uniq, icons, loading, skeleton, btnState, progress, fmt, rng, theme, preset, toast, openDialog, closeDialog, place, spark, Chart, DataTable, columnMenu, bulk, toCSV, download, copy, pad, CustomSelect, Combobox, upgradeSelects, upgradePickers, select: (el, o) => new CustomSelect(el, o), combobox: (el, o) => new Combobox(el, o) };
+  window.DS = { $, $$, esc, clamp, debounce, uniq, icons, loading, skeleton, btnState, progress, fmt, rng, theme, preset, toast, openDialog, closeDialog, place, spark, Chart, DataTable, columnMenu, bulk, toCSV, download, copy, pad, CustomSelect, Combobox, upgradeSelects, upgradePickers, upgradeComboboxes, select: (el, o) => new CustomSelect(el, o), combobox: (el, o) => new Combobox(el, o) };
 })();

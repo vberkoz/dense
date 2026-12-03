@@ -14,7 +14,7 @@ Ultra-condensed, zero-build vanilla HTML5, CSS3, and ES6+ design system for tele
 | `demo-telemetry.html` | System telemetry & 80-node fleet operations |
 | `demo-ledger.html` | Double-entry financial ledger & audit log |
 | `demo-inventory.html` | Supply chain SKU catalog & reorder matrix |
-| `demo-picker.html` | Custom popover date/time/datetime-local pickers |
+| `settings.html` | Dashboard color scheme & visual preset settings |
 | `vberkoz/` | DENSE//DS personal portfolio &amp; blog demo (7 pages) |
 | `stats.html` | Live traffic telemetry dashboard |
 | `src/` | Core stylesheets (`ds.css`, `picker.css`) & runtime (`ds.js`, `picker.js`, `stats.js`) |
@@ -98,7 +98,7 @@ Zero-PII serverless analytics (`src/stats.js` -> CloudFront `/api/*` -> API Gate
 
 ## Local Preview
 
-Open `index.html` directly via `file://`, or serve locally for ES module demos (`demo-picker.html`):
+Open `index.html` directly via `file://`, or serve locally:
 
 ```sh
 python -m http.server 8080

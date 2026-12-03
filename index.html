@@ -38,36 +38,30 @@
   .btn-ic .when-dark, .btn-ic .when-light { line-height: 0; }
 
   .site-nav { display: flex; align-items: center; gap: 4px; }
-  .menu-btn { anchor-name: --menu-btn; min-height: 24px; }
-  .site-menu {
-    position: fixed; inset: auto;
-    inset-block-start: calc(var(--h-bar) + 6px);
-    inset-block-start: anchor(--menu-btn bottom);
-    inset-inline-end: 12px;
-    inline-size: min(80dvw, 18rem);
-    max-inline-size: calc(100dvw - 24px);
-    block-size: fit-content;
-    max-block-size: calc(100dvh - 5rem);
-    margin: 4px 0 0; padding: 4px; overflow: auto;
-    background: var(--bg-2); color: var(--fg-0);
-    border: 1px solid var(--ln-2); border-radius: var(--r-2); box-shadow: var(--sh);
-  }
-  .site-menu a {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    min-block-size: 26px; padding: 4px 8px; border-radius: var(--r);
-    font: 500 12px/1 var(--f-ui); color: var(--fg-1);
-  }
-  .site-menu a:hover { background: var(--bg-3); color: var(--fg-0); }
-  .site-menu a[aria-current="page"] { background: var(--ac-bg); color: var(--ac); }
+  .menu-btn { min-height: 24px; }
+  .site-menu { display: none; }
+  .site-header:not(.is-wide) :is(.ds-preset-btn, [data-action="theme"]) { display: none; }
+  .nav-dd-menu { min-width: 152px; }
 
   .site-header.is-wide .menu-btn { display: none; }
-  .site-header.is-wide .site-menu {
-    position: static; display: flex; align-items: center; gap: 2px;
-    inline-size: auto; max-inline-size: none; block-size: auto; max-block-size: none;
-    overflow: visible; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+  .site-header.is-wide .site-menu { display: flex; align-items: center; gap: 2px; }
+  .site-header.is-wide .site-menu > li > a, .site-header.is-wide .site-menu > li > .nav-dd-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-block-size: 24px; padding: 0 7px; border: 0; border-radius: var(--r);
+    background: transparent; font: 500 11.5px/1 var(--f-ui); color: var(--fg-1); cursor: pointer;
   }
-  .site-header.is-wide .site-menu::backdrop { display: none; }
-  .site-header.is-wide .site-menu a { min-block-size: 24px; padding: 0 7px; font-size: 11.5px; }
+  .site-header.is-wide .site-menu > li > :is(a, .nav-dd-btn):hover { background: var(--bg-3); color: var(--fg-0); }
+  .site-header.is-wide .site-menu > li > a[aria-current="page"] { background: var(--ac-bg); color: var(--ac); }
+
+  .site-drawer { width: min(280px, 86dvw); }
+  .site-drawer .dlg-b { padding: 0; display: flex; flex-direction: column; }
+  .mob-nav { padding: 6px 0; flex: 1 1 auto; }
+  .mob-sec { padding: 10px 12px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 8px; }
+  .mob-lbl { font: 600 10px/1 var(--f-cond); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); }
+  .mob-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .mob-presets .btn { justify-content: flex-start; gap: 6px; }
+  .mob-presets .btn[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-bg); color: var(--fg-0); }
+  .mob-theme { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
   /* Hero */
   .hero {
@@ -152,7 +146,6 @@
   @media (max-width: 767.98px) {
     .brand-t { font-size: 17px; }
     .menu-btn { min-height: 36px; }
-    .site-menu a { min-block-size: 40px; padding: 8px 12px; font-size: 15px; }
     .hero-copy { padding: 14px; gap: 14px; }
     .hero-kpis { margin: 0 -14px -14px; }
     .hero-h1 { font-size: clamp(26px, 6.5vw, 34px); }
@@ -190,17 +183,24 @@
       </a>
       <div class="spacer"></div>
       <nav class="site-nav" aria-label="Primary">
-        <button type="button" class="btn btn-ghost btn-sm menu-btn" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+        <button type="button" class="btn btn-sm menu-btn" data-open="site-drawer" aria-controls="site-drawer">
           <svg class="lucide i14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
           <span>Menu</span>
         </button>
-        <ul id="site-menu" class="site-menu" popover="auto">
+        <ul id="site-menu" class="site-menu">
           <li><a href="/catalog">Catalog</a></li>
-          <li><a href="/demo-telemetry">Telemetry</a></li>
-          <li><a href="/demo-ledger">Ledger</a></li>
-          <li><a href="/demo-inventory">Inventory</a></li>
-          <li><a href="/demo-picker">Pickers</a></li>
-          <li><a href="/vberkoz/">Portfolio</a></li>
+          <li class="nav-dd">
+            <button type="button" class="nav-dd-btn" popovertarget="demo-menu" aria-controls="demo-menu" aria-expanded="false">
+              <span>Demo</span>
+              <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="demo-menu" class="menu nav-dd-menu" popover="auto">
+              <a class="menu-i" href="/demo-telemetry">Telemetry</a>
+              <a class="menu-i" href="/demo-ledger">Ledger</a>
+              <a class="menu-i" href="/demo-inventory">Inventory</a>
+              <a class="menu-i" href="/vberkoz/">Portfolio</a>
+            </div>
+          </li>
           <li><a href="/stats">Stats</a></li>
           <li><a href="https://github.com/vberkoz/dense" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
@@ -409,7 +409,7 @@
                 </td>
                 <td data-label="Action" class="c-act" data-card="act"><div class="cv"><button type="button" class="btn btn-xs" data-inspect>Inspect</button></div></td>
               </tr>
-              <tr data-status="ok" data-name="src/ds.js + picker.js" data-kind="Core Runtime · ES6+ Vanilla" data-href="/demo-picker" data-note="DataTable, Chart, CustomSelect, Combobox, toasts, theme toggle, and date/time pickers.">
+              <tr data-status="ok" data-name="src/ds.js + picker.js" data-kind="Core Runtime · ES6+ Vanilla" data-href="/catalog#sec-combobox-pickers" data-note="DataTable, Chart, CustomSelect, Combobox, toasts, theme toggle, and date/time pickers.">
                 <td data-label="Module" data-card="head"><span class="cv mono">src/ds.js + picker.js</span></td>
                 <td data-label="Status" data-card="badge"><span class="badge b-ok b-dot">OK</span></td>
                 <td data-label="Size" class="r m" data-value="77318">75.5 KB</td>
@@ -540,7 +540,7 @@
             </div>
           </div>
         </a>
-        <a href="/demo-picker" class="panel demo-card">
+        <a href="/catalog#sec-combobox-pickers" class="panel demo-card">
           <div class="panel-h">
             <span class="panel-t">Date / Time Pickers</span>
             <div class="spacer"></div>
@@ -549,7 +549,7 @@
           <div class="panel-b">
             <p>Popover-based replacement for native date, time, and datetime-local inputs dispatching standard input/change events.</p>
             <div class="demo-meta">
-              <span>/demo-picker</span>
+              <span>/catalog#sec-combobox-pickers</span>
               <span class="demo-go">Open →</span>
             </div>
           </div>
@@ -753,7 +753,6 @@ Output only: files changed, audit result, and critical caveats (if any).
         <a href="/demo-telemetry">Telemetry</a>
         <a href="/demo-ledger">Ledger</a>
         <a href="/demo-inventory">Inventory</a>
-        <a href="/demo-picker">Pickers</a>
         <a href="/vberkoz/">Portfolio</a>
         <a href="/stats">Stats</a>
         <a href="https://github.com/vberkoz/dense" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -778,48 +777,74 @@ Output only: files changed, audit result, and critical caveats (if any).
     </div>
   </dialog>
 
+  <dialog id="site-drawer" class="drawer site-drawer" closedby="any" aria-labelledby="site-drawer-title">
+    <div class="dlg-h">
+      <span class="dlg-t cond uppercase tracking-wider" id="site-drawer-title">Menu</span>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-ghost btn-xs btn-ic" data-close aria-label="Close menu">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-b">
+      <nav class="mob-nav" aria-label="Mobile Navigation">
+        <a href="/catalog" class="nav-i"><span class="nav-t">Catalog</span></a>
+        <div class="rail-h">Demo</div>
+        <div class="nav-sub" role="group" aria-label="Demo pages">
+          <a href="/demo-telemetry" class="nav-i"><span class="nav-t">Telemetry</span></a>
+          <a href="/demo-ledger" class="nav-i"><span class="nav-t">Ledger</span></a>
+          <a href="/demo-inventory" class="nav-i"><span class="nav-t">Inventory</span></a>
+          <a href="/vberkoz/" class="nav-i"><span class="nav-t">Portfolio</span></a>
+        </div>
+        <a href="/stats" class="nav-i"><span class="nav-t">Stats</span></a>
+        <a href="https://github.com/vberkoz/dense" class="nav-i" target="_blank" rel="noopener noreferrer"><span class="nav-t">GitHub</span></a>
+      </nav>
+      <div class="mob-sec">
+        <div class="mob-lbl">Visual Preset</div>
+        <div class="mob-presets" id="drawer-presets" role="group" aria-label="Visual Preset"></div>
+      </div>
+      <div class="mob-sec">
+        <div class="mob-theme">
+          <span class="mob-lbl">Theme</span>
+          <div class="seg" data-seg id="drawer-theme" role="group" aria-label="Color Scheme">
+            <button type="button" value="dark" aria-pressed="true">Dark</button>
+            <button type="button" value="light" aria-pressed="false">Light</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="src/ds.js"></script>
   <script>
     (() => {
       const header = document.getElementById('site-header');
       const inner = document.getElementById('header-inner');
       const menu = document.getElementById('site-menu');
-      const menuBtn = header ? header.querySelector('.menu-btn') : null;
+      const drawer = document.getElementById('site-drawer');
       let lastWidth = 0;
 
-      const isPopoverOpen = (el) => { try { return el.matches(':popover-open'); } catch (e) { return false; } };
-
       const syncNav = () => {
-        if (!header || !inner || !menu || !menuBtn) return;
-        const wasOpen = isPopoverOpen(menu);
+        if (!header || !inner || !menu) return;
         const wasWide = header.classList.contains('is-wide');
         const currentW = inner.clientWidth;
         if (!wasWide && currentW > 0 && currentW <= lastWidth) return;
         lastWidth = currentW;
 
         header.classList.add('is-measuring', 'is-wide');
-        menu.removeAttribute('popover');
         const wide = inner.scrollWidth <= inner.clientWidth;
         header.classList.toggle('is-wide', wide);
-
-        if (!wide) {
-          menu.setAttribute('popover', 'auto');
-          if (wasOpen) {
-            try { menu.showPopover(); } catch (e) { /* noop */ }
-          }
-          menuBtn.setAttribute('aria-expanded', String(isPopoverOpen(menu)));
-        } else {
-          menuBtn.setAttribute('aria-expanded', 'false');
-        }
+        if (wide && drawer && drawer.open) DS.closeDialog(drawer);
         requestAnimationFrame(() => header.classList.remove('is-measuring'));
       };
 
-      if (menu && menuBtn) {
-        menu.addEventListener('toggle', (e) => {
-          if (!header.classList.contains('is-wide')) {
-            menuBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
-          }
-        });
+      if (menu) {
+        const demoMenu = document.getElementById('demo-menu');
+        const demoBtn = header.querySelector('[popovertarget="demo-menu"]');
+        if (demoMenu && demoBtn) {
+          demoMenu.addEventListener('toggle', (e) => {
+            demoBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
+          });
+        }
         if (typeof ResizeObserver !== 'undefined') {
           const ro = new ResizeObserver(() => syncNav());
           ro.observe(inner);
@@ -828,6 +853,38 @@ Output only: files changed, audit result, and critical caveats (if any).
           window.addEventListener('resize', syncNav);
         }
         syncNav();
+      }
+
+      const drawerPresets = document.getElementById('drawer-presets');
+      if (drawerPresets && window.DS) {
+        for (const p of DS.preset.list) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm';
+          btn.dataset.presetId = p.id;
+          btn.innerHTML = `<span class="ds-swatch" style="--sw:${p.swatch}"></span><span>${p.label}</span>`;
+          btn.addEventListener('click', () => DS.preset.set(p.id));
+          drawerPresets.appendChild(btn);
+        }
+        const syncPresets = (v) => {
+          for (const btn of drawerPresets.querySelectorAll('[data-preset-id]')) {
+            btn.setAttribute('aria-pressed', String(btn.dataset.presetId === v));
+          }
+        };
+        syncPresets(DS.preset.get());
+        document.addEventListener('ds:preset', (e) => syncPresets(e.detail));
+      }
+
+      const drawerTheme = document.getElementById('drawer-theme');
+      if (drawerTheme && window.DS) {
+        const syncTheme = (v) => {
+          for (const btn of drawerTheme.querySelectorAll('button')) {
+            btn.setAttribute('aria-pressed', String(btn.value === v));
+          }
+        };
+        syncTheme(DS.theme.get());
+        drawerTheme.addEventListener('seg', (e) => DS.theme.set(e.detail));
+        document.addEventListener('ds:theme', (e) => syncTheme(e.detail));
       }
 
       /* Live Workbench: density, status filter, search, native DOM sort, modal inspect */

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-no-preset>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -231,12 +231,17 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 .nav-i[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--ac); }
 .nav-t { transition: opacity .12s; overflow: hidden; text-overflow: ellipsis; }
 .nav-c { margin-left: auto; font: 500 10px/1 var(--f-mono); color: var(--fg-2); transition: opacity .12s; }
+.nav-sub { position: relative; display: flex; flex-direction: column; }
+.nav-sub::before { content: ""; position: absolute; left: 21px; top: 4px; bottom: 4px; width: 1px; background: var(--ln); }
+.nav-sub .nav-i { height: 26px; padding-left: 34px; font-size: 11.5px; color: var(--fg-2); gap: 8px; }
+.nav-sub .nav-i:hover, .nav-sub .nav-i[aria-current="page"] { color: var(--fg-0); }
 .rail-foot { flex: none; border-top: 1px solid var(--ln); padding: 4px 0; }
 .scrim { display: none; position: fixed; inset: 0; background: var(--scrim); z-index: 55; }
 
 @media (min-width: 768px) {
   .app:not([data-nav="open"]) :is(.rail-h, .nav-t, .nav-c, .rail-name) { opacity: 0; visibility: hidden; pointer-events: none; }
   .app:not([data-nav="open"]) .rail-h { height: 9px; padding: 0; overflow: hidden; }
+  .app:not([data-nav="open"]) .nav-sub { display: none; }
 }
 @media (max-width: 767.98px) {
   .app, .app[data-nav="open"] { grid-template-columns: minmax(0, 1fr); }
@@ -248,7 +253,7 @@ code, kbd, samp, pre { font-family: var(--f-mono); }
 @media (max-width: 1023.98px) { .hide-md { display: none !important; } }
 
 .main { position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%; min-height: 0; height: 100%; overflow: hidden; }
-.topbar { height: var(--h-bar); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; background: var(--bg-1); border-bottom: 1px solid var(--ln); min-width: 0; }
+.topbar { height: var(--h-bar); flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--bg-1); border-bottom: 1px solid var(--ln); min-width: 0; }
 .crumbs { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; font: 500 12px/1 var(--f-ui); color: var(--fg-2); white-space: nowrap; overflow: hidden; }
 .crumbs > a:hover { color: var(--fg-0); }
 .crumbs > .lucide { color: var(--ln-3); }
@@ -547,7 +552,7 @@ th[aria-sort="descending"] .th-b .si-on { transform: rotate(180deg); }
 .rz::after { content: ""; position: absolute; left: 3px; top: 22%; bottom: 22%; width: 1px; background: var(--ln-3); }
 .rz:hover::after, .rz.on::after { background: var(--ac); top: 0; bottom: 0; }
 .dt.resizable .rz { display: block; }
-.dt.fixed { table-layout: fixed; }
+.dt.fixed { position: static; table-layout: fixed; }
 .dt.fixed > tbody > tr > * { overflow: hidden; text-overflow: ellipsis; }
 .dt.fixed > tbody > tr { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--row-fs) * 1.35 + var(--row-py) * 2 + 1px); }
 
@@ -701,7 +706,7 @@ dialog:modal { overscroll-behavior: contain; }
 .vp-frame[data-vp="390"] { width: 390px; }
 
 .inv-content { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.inv-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 6px; background: var(--bg-0); }
+.inv-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 6px 10px; background: var(--bg-0); }
 @media (max-width: 767.98px) {
   .inv-content { overflow-y: auto; overflow-x: clip; }
   .inv-main { flex: none; }
@@ -732,6 +737,7 @@ tr.is-dirty > td:first-child, tr.is-dirty > th { box-shadow: inset 2px 0 0 var(-
   .rail-name { font-size: 17px; }
   .rail-h { font-size: 12px; padding: 12px 16px 6px; }
   .nav-i { height: 42px; padding: 0 16px; font-size: 15px; gap: 14px; }
+  .nav-sub .nav-i { height: 36px; padding-left: 36px; font-size: 14px; }
   .nav-c { font-size: 12px; }
   .topbar { gap: 8px; padding: 0 10px; }
   .crumbs { font-size: 14px; }
@@ -851,10 +857,37 @@ tr.is-dirty > td:first-child, tr.is-dirty > th { box-shadow: inset 2px 0 0 var(-
       <div class="rail-name">DENSE<span>//SCM</span></div>
     </div>
     <nav class="rail-scroll">
-      <div class="rail-h">Design System</div>
+      <div class="rail-h">Living Catalog</div>
       <a href="/catalog" class="nav-i" title="Component Catalog">
-        <i data-lucide="layers"></i><span class="nav-t">Component Catalog</span><span class="nav-c">05</span>
+        <i data-lucide="layers"></i><span class="nav-t">Component Catalog</span>
       </a>
+      <div class="nav-sub" role="group" aria-label="Component Catalog sections">
+        <a href="/catalog#sec-tokens" class="nav-i" title="Atomic Tokens">
+          <i data-lucide="palette"></i><span class="nav-t">Atomic Tokens</span><span class="nav-c">01</span>
+        </a>
+        <a href="/catalog#sec-forms" class="nav-i" title="Form Controls">
+          <i data-lucide="sliders-horizontal"></i><span class="nav-t">Form Controls</span><span class="nav-c">02</span>
+        </a>
+        <a href="/catalog#sec-primitives" class="nav-i" title="Data Primitives">
+          <i data-lucide="activity"></i><span class="nav-t">Data Primitives</span><span class="nav-c">03</span>
+        </a>
+        <a href="/catalog#sec-composites" class="nav-i" title="Composites">
+          <i data-lucide="panel-right"></i><span class="nav-t">Composites</span><span class="nav-c">04</span>
+        </a>
+        <a href="/catalog#sec-table" class="nav-i" title="Data Table">
+          <i data-lucide="table-2"></i><span class="nav-t">Data Table</span><span class="nav-c">05</span>
+        </a>
+        <a href="/catalog#sec-skeletons" class="nav-i" title="Skeletons">
+          <i data-lucide="loader"></i><span class="nav-t">Skeletons</span><span class="nav-c">06</span>
+        </a>
+        <a href="/catalog#sec-motion" class="nav-i" title="Motion &amp; Progress">
+          <i data-lucide="sparkles"></i><span class="nav-t">Motion &amp; Progress</span><span class="nav-c">07</span>
+        </a>
+        <a href="/catalog#sec-combobox-pickers" class="nav-i" title="Combobox &amp; Pickers">
+          <i data-lucide="calendar-clock"></i><span class="nav-t">Combobox &amp; Pickers</span><span class="nav-c">08</span>
+        </a>
+      </div>
+
       <div class="rail-h">Production Demos</div>
       <a href="/demo-telemetry" class="nav-i" title="System Telemetry Fleet">
         <i data-lucide="server"></i><span class="nav-t">System Telemetry</span><span class="nav-c">80</span>
@@ -865,6 +898,12 @@ tr.is-dirty > td:first-child, tr.is-dirty > th { box-shadow: inset 2px 0 0 var(-
       <a href="/demo-inventory" class="nav-i" aria-current="page" title="Supply Chain Inventory">
         <i data-lucide="boxes"></i><span class="nav-t">Supply Inventory</span><span class="nav-c">96</span>
       </a>
+      <a href="/catalog#sec-combobox" class="nav-i" title="Combobox Demo">
+        <i data-lucide="list-filter"></i><span class="nav-t">Combobox Demo</span><span class="nav-c">CB</span>
+      </a>
+      <a href="/catalog#sec-pickers" class="nav-i" title="Date/Time Picker">
+        <i data-lucide="calendar-clock"></i><span class="nav-t">Date/Time Picker</span><span class="nav-c">DT</span>
+      </a>
       <a href="/vberkoz/" class="nav-i" title="Personal Portfolio Demo">
         <i data-lucide="user"></i><span class="nav-t">Portfolio Demo</span><span class="nav-c">07</span>
       </a>
@@ -873,17 +912,15 @@ tr.is-dirty > td:first-child, tr.is-dirty > th { box-shadow: inset 2px 0 0 var(-
       </a>
     </nav>
     <div class="rail-foot">
-      <button type="button" class="nav-i w-full" data-action="theme" title="Toggle Dark / Light Scheme">
-        <i data-lucide="sun" class="when-dark"></i>
-        <i data-lucide="moon" class="when-light"></i>
-        <span class="nav-t">Toggle Scheme</span>
-      </button>
+      <a href="/settings" class="nav-i" title="Settings">
+        <i data-lucide="settings"></i><span class="nav-t">Settings</span>
+      </a>
     </div>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <button type="button" class="btn btn-ghost btn-ic" data-action="nav" aria-label="Toggle navigation rail" aria-expanded="false">
+      <button type="button" class="btn btn-ic" data-action="nav" aria-label="Toggle navigation rail" aria-expanded="false">
         <i data-lucide="panel-left" class="i16"></i>
       </button>
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -904,10 +941,6 @@ tr.is-dirty > td:first-child, tr.is-dirty > th { box-shadow: inset 2px 0 0 var(-
         <button type="button" class="btn btn-sm btn-pri" id="inv-commit"><i data-lucide="check" class="i12"></i> Commit <span id="inv-dirty-n">0</span></button>
       </div>
       <button type="button" class="btn btn-sm" id="inv-export"><i data-lucide="download" class="i12"></i> CSV</button>
-      <button type="button" class="btn btn-ic" data-action="theme" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
-        <i data-lucide="sun" class="i14 when-dark"></i>
-        <i data-lucide="moon" class="i14 when-light"></i>
-      </button>
     </header>
 
     <main class="content inv-content">
