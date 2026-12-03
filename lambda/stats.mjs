@@ -30,9 +30,12 @@ function sanitizePath(raw) {
   let p = raw.trim().split('?', 1)[0].split('#', 1)[0].trim();
   p = p.replace(/\/+/g, '/');
   if (!p.startsWith('/')) p = '/' + p;
-  if (p === '/index.html' || p === '/index.htm') {
-    p = '/';
-  } else if (p.length > 1 && p.endsWith('/')) {
+  if (p.endsWith('/index.html') || p.endsWith('/index.htm')) {
+    p = p.replace(/\/index\.html?$/, '') || '/';
+  } else if (p.endsWith('.html')) {
+    p = p.slice(0, -5) || '/';
+  }
+  if (p.length > 1 && p.endsWith('/')) {
     p = p.replace(/\/+$/, '') || '/';
   }
   if (

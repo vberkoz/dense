@@ -21,6 +21,94 @@
     try { lucide.createIcons(opts); } catch (e) { console.warn('[DS] icons', e); }
   };
 
+  /* ---------- loading skeletons ---------- */
+  const loading = (el, on = true) => {
+    const node = typeof el === 'string' ? $(el) : el;
+    if (!node) return false;
+    const state = Boolean(on);
+    node.classList.toggle('is-loading', state);
+    if (state) node.setAttribute('aria-busy', 'true');
+    else node.removeAttribute('aria-busy');
+    return state;
+  };
+  const skeleton = (kind = 'text', opts = {}) => {
+    const wCycle = opts.widths || [100, 84, 68, 92, 54];
+    if (kind === 'tiles') {
+      const n = Math.max(1, opts.count || 4);
+      return `<section class="kpis" aria-hidden="true">${Array.from({ length: n }, () => '<div class="tile"><div class="skel skel-t w-50"></div><div class="skel skel-h w-75"></div><div class="skel skel-badge"></div></div>').join('')}</section>`;
+    }
+    if (kind === 'kv') {
+      const n = Math.max(1, opts.rows || 4);
+      return `<dl class="kv" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<dt><span class="skel skel-t" style="--w:${60 + (i % 3) * 12}%"></span></dt><dd><span class="skel skel-t" style="--w:${wCycle[i % wCycle.length]}%"></span></dd>`).join('')}</dl>`;
+    }
+    if (kind === 'list') {
+      const n = Math.max(1, opts.rows || 4);
+      return `<div class="skel-stack" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<div style="display:flex;align-items:center;gap:8px"><span class="skel skel-c"></span><span class="skel skel-t" style="--w:${wCycle[i % wCycle.length]}%"></span></div>`).join('')}</div>`;
+    }
+    if (kind === 'chart') {
+      return `<div class="chart is-loading" aria-busy="true" style="height:${Number(opts.h) || 140}px"></div>`;
+    }
+    if (kind === 'rows') {
+      const r = Math.max(1, opts.rows || 6), c = Math.max(1, opts.cols || 5);
+      return Array.from({ length: r }, (_, ri) => `<tr class="skel-row" aria-hidden="true">${Array.from({ length: c }, (_, ci) => `<td><div class="cv"><span class="skel skel-t" style="--w:${wCycle[(ri + ci) % wCycle.length]}%"></span></div></td>`).join('')}</tr>`).join('');
+    }
+    const n = Math.max(1, opts.lines || 3);
+    return `<div class="skel-stack" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<span class="skel skel-t" style="--w:${wCycle[i % wCycle.length]}%"></span>`).join('')}</div>`;
+  };
+
+  /* ---------- stateful actions & progress ---------- */
+  const btnState = (el, state = 'idle', opts = {}) => {
+    const node = typeof el === 'string' ? $(el) : el;
+    if (!node) return state;
+    clearTimeout(node._dsStateTimer);
+    if (node._dsOrigHtml === undefined) node._dsOrigHtml = node.innerHTML;
+    if (state === 'idle') {
+      node.removeAttribute('data-state');
+      node.removeAttribute('aria-busy');
+      node.removeAttribute('data-no-loading');
+      if (node.innerHTML !== node._dsOrigHtml) node.innerHTML = node._dsOrigHtml;
+    } else if (state === 'loading') {
+      node.dataset.state = 'loading';
+      node.setAttribute('data-no-loading', '');
+      node.setAttribute('aria-busy', 'true');
+      if (opts.label != null) node.textContent = opts.label;
+    } else {
+      node.dataset.state = state;
+      node.removeAttribute('aria-busy');
+      node.removeAttribute('data-no-loading');
+      if (opts.label != null) node.textContent = opts.label;
+      if (opts.resetMs > 0) node._dsStateTimer = setTimeout(() => btnState(node, 'idle'), opts.resetMs);
+    }
+    if (opts.status && opts.announce != null) {
+      const st = typeof opts.status === 'string' ? $(opts.status) : opts.status;
+      if (st) st.textContent = opts.announce;
+    }
+    return state;
+  };
+  const progress = (el, value, opts = {}) => {
+    const root = typeof el === 'string' ? $(el) : el;
+    if (!root) return null;
+    const prog = root.tagName === 'PROGRESS' ? root : $('progress.prog', root);
+    if (!prog) return null;
+    const row = prog.closest('.prog-row');
+    const valEl = (row && $('[data-prog-val]', row)) || (root !== prog && $('[data-prog-val]', root));
+    const max = Number(prog.getAttribute('max')) || 100;
+    const indet = value == null || Number.isNaN(Number(value));
+    if (indet) {
+      prog.removeAttribute('value');
+      if (valEl) valEl.textContent = opts.label ?? '…';
+    } else {
+      const v = clamp(Number(value), 0, max);
+      prog.value = v;
+      if (valEl) valEl.textContent = opts.label ?? Math.round((v / max) * 100) + '%';
+    }
+    if (opts.status && opts.announce != null) {
+      const st = typeof opts.status === 'string' ? $(opts.status) : opts.status;
+      if (st) st.textContent = opts.announce;
+    }
+    return indet ? null : prog.value;
+  };
+
   /* ---------- formatting ---------- */
   const NF = {};
   const nf = (min, max) => (NF[min + ':' + max] ||= new Intl.NumberFormat('en-US', { minimumFractionDigits: min, maximumFractionDigits: max }));
@@ -121,6 +209,28 @@
     },
   };
 
+  /* ---------- motion helpers ---------- */
+  let supportsDisplayTransition;
+  const reducedMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const canTransitionDisplay = () => {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  };
+  const supportsTopLayerExit = () => Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+  const waitAnimations = async (el, ms = 300) => {
+    if (reducedMotion() || !el?.getAnimations) return;
+    const anims = el.getAnimations({ subtree: true });
+    if (anims.length) await Promise.race([Promise.allSettled(anims.map((a) => a.finished)), new Promise((r) => setTimeout(r, ms))]);
+  };
+
   /* ---------- toasts (top-layer popover so they sit above modals) ---------- */
   let toastHost;
   const toast = (msg, kind = '', icon) => {
@@ -137,30 +247,52 @@
     const el = document.createElement('div');
     el.className = 'toast ' + kind;
     el.innerHTML = `<i data-lucide="${ic}"></i><span class="ellip" style="flex:1">${esc(msg)}</span><button type="button" class="btn btn-ghost btn-xs btn-ic" aria-label="Dismiss"><i data-lucide="x"></i></button>`;
-    const kill = () => { el.remove(); if (!toastHost.children.length) { try { toastHost.hidePopover(); } catch (e) { /* noop */ } } };
+    let dead = false;
+    const kill = async () => {
+      if (dead) return;
+      dead = true;
+      clearTimeout(timer);
+      if (!reducedMotion()) {
+        el.setAttribute('data-closing', '');
+        await waitAnimations(el, 250);
+      }
+      el.remove();
+      if (!toastHost.children.length) { try { toastHost.hidePopover(); } catch (e) { /* noop */ } }
+    };
     el.querySelector('button').onclick = kill;
     toastHost.append(el);
     icons(el);
-    setTimeout(kill, 3600);
+    const timer = setTimeout(kill, 3600);
   };
 
   /* ---------- dialogs ---------- */
   const openDialog = (id) => {
     const d = typeof id === 'string' ? document.getElementById(id) : id;
     if (d && !d.open) {
+      d.removeAttribute('data-closing');
       d.showModal();
       if (typeof upgradeSelects === 'function') upgradeSelects(d);
     }
     return d;
   };
-  const closeDialog = (d, v = '') => { if (d && d.open) d.close(v); };
+  const closeDialog = async (d, v = '') => {
+    if (!d || !d.open) return;
+    if (!supportsTopLayerExit() && !reducedMotion()) {
+      if (d.hasAttribute('data-closing')) return;
+      d.setAttribute('data-closing', '');
+      await waitAnimations(d, 300);
+      if (!d.hasAttribute('data-closing')) return;
+      d.removeAttribute('data-closing');
+    }
+    if (d.open) d.close(v);
+  };
   const lightDismissFallback = () => {
     if ('closedBy' in HTMLDialogElement.prototype) return;
     const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
     for (const d of $$('dialog[closedby="any"]')) {
       let down = false;
       d.addEventListener('pointerdown', (e) => { down = outside(e, d); });
-      d.addEventListener('pointerup', (e) => { if (down && outside(e, d)) d.close(); });
+      d.addEventListener('pointerup', (e) => { if (down && outside(e, d)) closeDialog(d); });
     }
   };
 
@@ -195,9 +327,14 @@
       el.innerHTML = '<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="chart-yl"></div><div class="chart-tip" hidden></div>';
       this.svg = el.firstChild; this.yl = el.children[1]; this.tip = el.children[2];
       this.hover = -1;
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const n = this.n - 1; this.hover = clamp(Math.round(((e.clientX - r.left) / r.width) * n), 0, n); this.draw(); });
+      el.addEventListener('pointermove', (e) => { if (el.classList.contains('is-loading')) return; const r = el.getBoundingClientRect(); const n = this.n - 1; this.hover = clamp(Math.round(((e.clientX - r.left) / r.width) * n), 0, n); this.draw(); });
       el.addEventListener('pointerleave', () => { this.hover = -1; this.draw(); });
       this.draw();
+    }
+    setLoading(on = true) {
+      const state = loading(this.el, on);
+      if (state) { this.hover = -1; this.tip.hidden = true; }
+      return state;
     }
     set(series) { this.o.series = series; this.draw(); }
     draw() {
@@ -385,6 +522,7 @@
     }
 
     refresh() {
+      if (this._loading) return;
       const rows = this.view();
       this.rows = rows;
       const pages = Math.max(1, Math.ceil(rows.length / this.size));
@@ -439,6 +577,32 @@
     setColFilter(k, v) { this.colFilters[k] = v; const el = this.thead.querySelector(`[data-cf="${k}"]`); if (el) el.value = v; this.page = 0; this.refresh(); }
     clearFilters() { this.colFilters = {}; for (const el of $$('[data-cf]', this.thead)) el.value = ''; this.page = 0; this.refresh(); }
     density(d) { this.wrap.dataset.density = d; }
+    setLoading(on = true, rows = 8) {
+      this._loading = Boolean(on);
+      loading(this.root, this._loading);
+      if (!this._loading) { this.refresh(); return false; }
+      const n = Math.max(1, rows | 0), o = this.o;
+      const widths = [78, 56, 68, 48, 84, 62];
+      const skelRows = Array.from({ length: n }, (_, ri) => {
+        const tr = document.createElement('tr');
+        tr.className = 'skel-row';
+        tr.setAttribute('aria-hidden', 'true');
+        let h = '';
+        if (o.select) h += `<td class="c-sel${o.sticky ? ' stk' : ''}" data-card="sel"><span class="skel skel-c"></span></td>`;
+        this.cols.forEach((c, ci) => {
+          const tag = c.head ? 'th' : 'td';
+          const cls = [c.align === 'r' ? 'r' : '', c.mono ? 'm' : '', c.act ? 'c-act' : '', c.sticky ? 'stk2' : '', c.cls || ''].filter(Boolean).join(' ');
+          const card = c.card || (c.head ? 'head' : c.act ? 'act' : '');
+          const w = widths[(ri + ci) % widths.length];
+          const inner = c.act ? '<span class="skel skel-c"></span>' : card === 'badge' ? '<span class="skel skel-badge"></span>' : `<span class="skel skel-t" style="--w:${w}%"></span>`;
+          h += `<${tag}${c.head ? ' scope="row"' : ''} data-col="${c.key}" data-label="${esc(c.cardLabel ?? c.label ?? '')}"${card ? ` data-card="${card}"` : ''}${cls ? ` class="${cls}"` : ''}><div class="cv">${inner}</div></${tag}>`;
+        });
+        tr.innerHTML = h;
+        return tr;
+      });
+      this.tbody.replaceChildren(...skelRows);
+      return true;
+    }
 
     /* selection */
     setSel(r, on, emit = true) {
@@ -1398,7 +1562,25 @@
           else { const open = app.dataset.nav !== 'open'; app.dataset.nav = open ? 'open' : ''; try { localStorage.setItem('ds-nav', open ? 'open' : ''); } catch (er) { /* noop */ } }
           t.setAttribute('aria-expanded', String(mqMobile.matches ? app.dataset.mnav === 'open' : app.dataset.nav === 'open'));
         }
-        if (a === 'nav-close' && app) app.dataset.mnav = '';
+        if (a === 'nav-close' && app) {
+          app.dataset.mnav = '';
+          for (const nb of $$('[data-action="nav"]')) nb.setAttribute('aria-expanded', 'false');
+        }
+      }
+      const railLink = e.target.closest('.rail-scroll a.nav-i[href^="#"]');
+      if (railLink) {
+        if (app) {
+          app.dataset.mnav = '';
+          for (const nb of $$('[data-action="nav"]')) nb.setAttribute('aria-expanded', 'false');
+        }
+        const hash = railLink.getAttribute('href');
+        const content = $('.content');
+        const target = !e.defaultPrevented && hash && hash.length > 1 ? $(hash, content || document) : null;
+        if (content && target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top - content.getBoundingClientRect().top + content.scrollTop - 8;
+          content.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
       }
       const mi = e.target.closest('.menu .menu-i:not(label):not([data-keep])');
       if (mi) { const p = mi.closest('[popover]'); try { p.hidePopover(); } catch (er) { /* noop */ } }
@@ -1452,6 +1634,12 @@
     }
 
     lightDismissFallback();
+    document.addEventListener('cancel', (e) => {
+      if (e.target instanceof HTMLDialogElement && !supportsTopLayerExit() && !reducedMotion()) {
+        e.preventDefault();
+        closeDialog(e.target);
+      }
+    }, true);
     upgradeSelects();
     upgradePickers();
     $$('[data-ds-combobox]').forEach((el) => new Combobox(el));
@@ -1475,5 +1663,5 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.DS = { $, $$, esc, clamp, debounce, uniq, icons, fmt, rng, theme, preset, toast, openDialog, closeDialog, place, spark, Chart, DataTable, columnMenu, bulk, toCSV, download, copy, pad, CustomSelect, Combobox, upgradeSelects, upgradePickers, select: (el, o) => new CustomSelect(el, o), combobox: (el, o) => new Combobox(el, o) };
+  window.DS = { $, $$, esc, clamp, debounce, uniq, icons, loading, skeleton, btnState, progress, fmt, rng, theme, preset, toast, openDialog, closeDialog, place, spark, Chart, DataTable, columnMenu, bulk, toCSV, download, copy, pad, CustomSelect, Combobox, upgradeSelects, upgradePickers, select: (el, o) => new CustomSelect(el, o), combobox: (el, o) => new Combobox(el, o) };
 })();

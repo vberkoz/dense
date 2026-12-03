@@ -27,6 +27,17 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
     </div>
   </aside>
 
+<!-- Authenticated app alternative (add data-no-preset on <html> and render scheme + preset controls in a Settings view):
+    <div class="rail-foot">
+      <button type="button" class="nav-i" id="nav-settings">
+        <i data-lucide="settings"></i><span class="nav-t">Settings</span>
+      </button>
+      <button type="button" class="nav-i" id="btn-logout" hidden>
+        <i data-lucide="log-out"></i><span class="nav-t">Logout</span>
+      </button>
+    </div>
+-->
+
   <div class="main">
     <header class="topbar">
       <button type="button" class="btn btn-ghost btn-ic" data-action="nav" aria-label="Toggle navigation" aria-expanded="false">
@@ -182,6 +193,7 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
   <div class="tbl-wrap" data-density="compact">
     <table class="dt"></table>
   </div>
+  <!-- Add .no-x on .tbl-wrap and .clip on table.dt (with explicit widths on right-aligned numeric/badge columns) to clip and fade overflowing cell text without horizontal scroll -->
   <div class="tbl-foot">
     <span data-tf="range"></span>
     <div class="spacer"></div>
@@ -223,4 +235,29 @@ Pure vanilla HTML5 primitives matching `src/ds.css` and `src/ds.js` (no Tailwind
 
 <!-- Popover Menu (auto-positioned by DS.place on toggle) -->
 <div id="cols-menu" class="menu" popover data-align="end"></div>
+```
+
+## 8. Loading Skeletons
+
+- **Standalone placeholders**: `.skel` (base bar, customizable via `--w`, `--h`), `.skel-t` (text line), `.skel-h` (heading), `.skel-c` (circle, `--s`), `.skel-ctl` (`var(--ctl-h)`), `.skel-badge`, `.skel-spark`, `.skel-box`, `.skel-stack`, plus `.w-25`, `.w-50`, `.w-75`, `.w-100`.
+- **In-place masking**: Add `.is-loading`, `[data-loading]`, or `[aria-busy="true"]` on any DS element or container (`.panel`, `.tile`, `.field`, `.btn`, `.inp`, `.chart`, etc.) to mask leaf elements in place with zero layout shift. Add `data-no-loading` to exempt interactive controls (such as a cancel or toggle button) inside a loading container.
+
+## 9. Micro-Interactions, Spinners & Progress Bars
+
+```html
+<!-- Stateful action button (loading -> ok/err via DS.btnState) -->
+<button type="button" class="btn btn-pri" data-state="loading" data-no-loading aria-busy="true">Deploying…</button>
+
+<!-- Interactive tile/panel -->
+<div class="tile" data-interactive tabindex="0">...</div>
+
+<!-- Native indeterminate spinner (sizes: .spin-sm, default 14px, .spin-md, .spin-lg; tones: .ok, .wn, .er, .in, .mu) -->
+<progress class="spin" aria-label="Loading"></progress>
+
+<!-- Determinate & indeterminate progress bars -->
+<div class="prog-row">
+  <progress class="prog prog-md ok" value="65" max="100" aria-label="Upload"></progress>
+  <span class="mono" data-prog-val>65%</span>
+</div>
+<progress class="prog" aria-label="Waiting for stream"></progress>
 ```

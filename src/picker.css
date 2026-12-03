@@ -109,6 +109,9 @@ input[data-picker]::-webkit-calendar-picker-indicator {
   max-inline-size: calc(100dvw - 16px);
   max-block-size: calc(100dvh - 16px);
   overflow: auto;
+  opacity: 0;
+  transition: opacity var(--t-out, .12s) var(--ease-in, cubic-bezier(.4, 0, 1, 1)), transform var(--t-out, .12s) var(--ease-in, cubic-bezier(.4, 0, 1, 1)), overlay var(--t-out, .12s), display var(--t-out, .12s);
+  transition-behavior: allow-discrete;
 }
 
 .dense-picker-popover:not(:popover-open) {
@@ -119,6 +122,30 @@ input[data-picker]::-webkit-calendar-picker-indicator {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--t-in, .16s) var(--ease-out, cubic-bezier(.16, 1, .3, 1)), transform var(--t-in, .16s) var(--ease-out, cubic-bezier(.16, 1, .3, 1)), overlay var(--t-in, .16s), display var(--t-in, .16s);
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .dense-picker-popover:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dense-picker-popover {
+    transform: translateY(-4px) scale(.985);
+  }
+  .dense-picker-popover:popover-open {
+    transform: none;
+  }
+  @starting-style {
+    .dense-picker-popover:popover-open {
+      transform: translateY(-4px) scale(.985);
+    }
+  }
 }
 
 @supports (position-anchor: --a) {
@@ -351,5 +378,11 @@ input[data-picker]::-webkit-calendar-picker-indicator {
   }
   .dense-picker-time-cols {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dense-picker-popover {
+    transition-duration: .001ms;
   }
 }

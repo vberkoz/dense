@@ -5,7 +5,7 @@
 ## 1. Auto-Wired Declarative Attributes
 
 - `[data-action="theme"]`: Toggles `dark`/`light` via `DS.theme.toggle()`.
-- `[data-action="nav"]` / `[data-action="nav-close"]`: Toggles desktop rail (persisted in `localStorage['ds-nav']`) or mobile drawer (`data-mnav="open"`).
+- `[data-action="nav"]` / `[data-action="nav-close"]`: Toggles desktop rail (persisted in `localStorage['ds-nav']`) or mobile drawer (`data-mnav="open"`), and resets `aria-expanded="false"` on close; `.rail-scroll a.nav-i[href^="#"]` closes the mobile drawer and scrolls `.content` directly without shifting `.topbar`/`.statusbar`.
 - `[data-open="dialogId"]`: Calls `DS.openDialog(dialogId)`.
 - `[data-close]`: Closes ancestor `<dialog>` with `button.value`.
 - `[data-copy="text"]`: Copies text to clipboard and shows a toast.
@@ -45,6 +45,7 @@
   - `series`: `[{ name: 'P99', color: 'var(--ac)', values: [...] }, ...]`
   - `label`: `(index) => string` for hover tooltip header.
   - `.set(series)`: Updates data and redraws.
+  - `.setLoading(on = true)`: Toggles `.is-loading` / `aria-busy="true"` on the chart host.
 
 ## 5. `DS.DataTable` & Table Helpers
 
@@ -76,7 +77,7 @@ const tbl = new DS.DataTable('#main-tbl', {
 });
 ```
 
-- **Methods**: `.setData(rows)`, `.refresh()`, `.search(q)`, `.setColFilter(key, val)`, `.clearFilters()`, `.sortBy(key, dir?)`, `.density('ultra' | 'compact' | 'standard')`, `.selected()`, `.clearSel()`, `.selectAllFiltered()`, `.setHidden(key, hide)`, `.resizable(bool)`, `.updateRow(row, keys?)`, `.flash(id)`.
+- **Methods**: `.setData(rows)`, `.refresh()`, `.search(q)`, `.setColFilter(key, val)`, `.clearFilters()`, `.sortBy(key, dir?)`, `.density('ultra' | 'compact' | 'standard')`, `.setLoading(on = true, rows = 8)`, `.selected()`, `.clearSel()`, `.selectAllFiltered()`, `.setHidden(key, hide)`, `.resizable(bool)`, `.updateRow(row, keys?)`, `.flash(id)`.
 - **Helpers**:
   - `DS.columnMenu(menuEl, table)`: Populates a `[popover].menu` with column visibility checkboxes.
   - `DS.bulk(barEl, count)`: Shows/hides `.bulk` bar and updates `[data-bulk-n]`.
@@ -88,6 +89,14 @@ const tbl = new DS.DataTable('#main-tbl', {
 - `DS.combobox(el, { options: [{ value, label, description?, disabled? }], value, placeholder, name, size, onChange })`: Filterable ARIA combobox.
 - `DS.upgradeSelects(root?)` / `DS.upgradePickers(root?)`: Manually upgrade dynamically injected controls.
 - Standalone ES module picker (`src/picker.js` + `src/picker.css`): `import { initPickers } from './src/picker.js'; initPickers();` (use when `ds.js` is not loaded).
+
+## 7. Loading Skeletons
+
+- `DS.loading(el, on = true)`: Toggles `.is-loading` and `aria-busy="true"` on `el` (selector or Element); returns boolean state.
+- `DS.skeleton(kind, opts?)`: Returns HTML placeholder strings for `'text'` (`lines`, `widths`), `'tiles'` (`count`), `'kv'` (`rows`), `'list'` (`rows`), `'chart'` (`h`), and `'rows'` (`rows`, `cols`).
+- `DS.btnState(el, state = 'idle', { label, resetMs, status, announce }?)`: Transitions a `.btn` through `'idle' | 'loading' | 'ok' | 'err'`, preserving original markup on reset and optionally announcing to a polite `role="status"` element.
+- `DS.progress(el, value, { label, status, announce }?)`: Sets `<progress class="prog">` value (`null` removes `value` for indeterminate mode), updates `[data-prog-val]` in `.prog-row`, and optionally updates a polite status element.
+- `chart.setLoading(on = true)` and `table.setLoading(on = true, rows = 8)`: Toggle skeleton states without losing data, selection, or chart instances.
 
 ## 7. Framework Wrapper Pattern (React / Vue / Svelte)
 
